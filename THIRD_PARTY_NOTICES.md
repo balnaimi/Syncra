@@ -26,22 +26,27 @@ Electron is distributed under the MIT license. Chromium is distributed under a c
 
 ## Application libraries
 
-| Component                                                                                           | Version             | License | License text                     |
-| --------------------------------------------------------------------------------------------------- | ------------------- | ------- | -------------------------------- |
-| React                                                                                               | 19.3.1              | MIT     | `licenses/React-LICENSE`         |
-| React DOM                                                                                           | 19.3.1              | MIT     | `licenses/ReactDOM-LICENSE`      |
-| i18next                                                                                             | 27.2.17             | MIT     | `licenses/i18next-LICENSE`       |
-| react-i18next                                                                                       | 18.0.5              | MIT     | `licenses/React-i18next-LICENSE` |
-| zustand                                                                                             | 5.1.1               | MIT     | `licenses/zustand-LICENSE`       |
-| lucide-react                                                                                        | 1.96.0              | ISC     | `licenses/lucide-react-LICENSE`  |
-| Radix UI primitives (`@radix-ui/react-dialog`, `@radix-ui/react-switch`, `@radix-ui/react-tooltip`) | 1.3.8, 1.4.8, 1.5.3 | MIT     | `licenses/Radix-LICENSE`         |
-| croner                                                                                              | 11.2.1              | MIT     | `licenses/croner-LICENSE`        |
-| semver                                                                                              | 7.8.6               | ISC     | `licenses/semver-LICENSE`        |
-| zod                                                                                                 | 4.6.7               | MIT     | `licenses/zod-LICENSE`           |
-| Tailwind CSS                                                                                        | 4.3.5               | MIT     | `licenses/Tailwind-LICENSE`      |
-| Vite (runtime helpers in built assets)                                                              | 8.4.6               | MIT     | `licenses/Vite-LICENSE`          |
+| Component                                                                                           | Version             | License    | License text                     |
+| --------------------------------------------------------------------------------------------------- | ------------------- | ---------- | -------------------------------- |
+| React                                                                                               | 19.3.1              | MIT        | `licenses/React-LICENSE`         |
+| React DOM                                                                                           | 19.3.1              | MIT        | `licenses/ReactDOM-LICENSE`      |
+| i18next                                                                                             | 27.2.17             | MIT        | `licenses/i18next-LICENSE`       |
+| react-i18next                                                                                       | 18.0.5              | MIT        | `licenses/React-i18next-LICENSE` |
+| zustand                                                                                             | 5.1.1               | MIT        | `licenses/zustand-LICENSE`       |
+| lucide-react                                                                                        | 1.96.0              | ISC        | `licenses/lucide-react-LICENSE`  |
+| Radix UI primitives (`@radix-ui/react-dialog`, `@radix-ui/react-switch`, `@radix-ui/react-tooltip`) | 1.3.8, 1.4.8, 1.5.3 | MIT        | `licenses/Radix-LICENSE`         |
+| croner                                                                                              | 11.2.1              | MIT        | `licenses/croner-LICENSE`        |
+| semver                                                                                              | 7.8.6               | ISC        | `licenses/semver-LICENSE`        |
+| zod                                                                                                 | 4.6.7               | MIT        | `licenses/zod-LICENSE`           |
+| sigstore (and its `@sigstore/*` components)                                                         | 5.0.3               | Apache-2.0 | `licenses/sigstore-LICENSE`      |
+| Tailwind CSS                                                                                        | 4.3.5               | MIT        | `licenses/Tailwind-LICENSE`      |
+| Vite (runtime helpers in built assets)                                                              | 8.4.6               | MIT        | `licenses/Vite-LICENSE`          |
 
 The landing page uses the same React, React DOM, Lucide, Tailwind CSS, and Vite packages. It additionally uses the fonts listed below.
+
+### Sigstore
+
+Syncra uses the `sigstore` JavaScript client (5.0.3) to verify release signatures. The client and its `@sigstore/*` components are distributed under the Apache License 2.0; the license text is in `licenses/sigstore-LICENSE`. The client also depends on TUF and HTTP client libraries, including `tuf-js`, `make-fetch-happen`, and their transitive dependencies, under the MIT, ISC, BSD-2-Clause, and BlueOak-1.0.0 licenses. Each dependency carries its own license notice in its npm package, and those packages are included in packaged Syncra builds. The Sigstore project is maintained by the Sigstore Authors at <https://github.com/sigstore>.
 
 ## Fonts
 

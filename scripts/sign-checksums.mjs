@@ -15,6 +15,8 @@ import { resolve } from 'node:path'
 import { sign, verify } from 'sigstore'
 
 const ISSUER = 'https://token.actions.githubusercontent.com'
+const REPOSITORY = 'balnaimi/Syncra'
+const RELEASE_WORKFLOW = '.github/workflows/release.yml'
 
 function fail(message) {
   console.error(message)
@@ -36,6 +38,14 @@ if (!workflowRef || !gitRef?.startsWith('refs/tags/')) {
 }
 if (serverUrl !== 'https://github.com') {
   fail(`Unsupported GitHub server for Signing identity: ${serverUrl}`)
+}
+if (
+  process.env.GITHUB_REPOSITORY !== REPOSITORY ||
+  workflowRef !== `${REPOSITORY}/${RELEASE_WORKFLOW}@${gitRef}`
+) {
+  fail(
+    `Release checksums must be signed by ${REPOSITORY}/${RELEASE_WORKFLOW} from this repository.`,
+  )
 }
 
 const target = resolve(process.argv[2] ?? 'release/SHA256SUMS')

@@ -4,12 +4,6 @@ on:
   push:
     tags:
       - "v*.*.*"
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: Existing release tag to publish, for example v2.0.0
-        required: true
-        type: string
 
 permissions:
   contents: read
@@ -21,8 +15,9 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: write
+      id-token: write
     env:
-      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+      RELEASE_TAG: ${{ github.ref_name }}
     steps:
       - name: Validate tag format
         run: |
@@ -92,6 +87,9 @@ jobs:
           echo "SHA256SUMS:"
           cat SHA256SUMS
 
+      - name: Sign checksums with Sigstore
+        run: node scripts/sign-checksums.mjs release/SHA256SUMS
+
       - name: Build release notes
         run: |
           set -euo pipefail
@@ -103,8 +101,19 @@ jobs:
             printf '\n\n### Downloads\n\n'
             printf -- '- **Linux x64:** AppImage and Debian package\n'
             printf -- '- **Checksums:** `SHA256SUMS`\n'
+            printf -- '- **Signature:** `SHA256SUMS.sigstore.json` (Sigstore keyless signing)\n'
             printf -- '- **Bundled rsync source:** `rsync-%s.tar.gz`\n\n' "${RSYNC_VERSION}"
-            printf 'Corresponding source: [Syncra v%s](https://github.com/balnaimi/Syncra/tree/v%s) and [rsync %s](https://download.samba.org/pub/rsync/src/).\n' "${version}" "${version}" "${RSYNC_VERSION}"
+            printf 'Corresponding source: [Syncra v%s](https://github.com/balnaimi/Syncra/tree/v%s) and [rsync %s](https://download.samba.org/pub/rsync/src/).\n\n' "${version}" "${version}" "${RSYNC_VERSION}"
+            printf '### Verifying the checksums\n\n'
+            printf 'The checksum file is signed with Sigstore keyless signing by this repository'\''s release workflow. Verify it with [cosign](https://docs.sigstore.dev/cosign/verifying/verify/):\n\n'
+            printf '```sh\n'
+            printf 'cosign verify-blob --bundle SHA256SUMS.sigstore.json \\\n'
+            printf '  --certificate-identity https://github.com/balnaimi/Syncra/.github/workflows/release.yml@refs/tags/v%s \\\n' "${version}"
+            printf '  --certificate-oidc-issuer https://token.actions.githubusercontent.com \\\n'
+            printf '  SHA256SUMS\n'
+            printf 'sha256sum --check SHA256SUMS\n'
+            printf '```\n\n'
+            printf 'Syncra verifies the same signature and checksum before installing an automatic update.\n'
           } > release-body.md
           cat release-body.md
 
@@ -118,22 +127,29 @@ jobs:
             release/syncra-*.AppImage
             release/syncra_*.deb
             release/SHA256SUMS
+            release/SHA256SUMS.sigstore.json
             release/rsync-*.tar.gz
           )
 
           if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
-            echo "Release ${RELEASE_TAG} already exists; uploading assets."
-            gh release upload "${RELEASE_TAG}" "${assets[@]}" --clobber
-          elif [[ "${version}" == *-* ]]; then
-            gh release create "${RELEASE_TAG}" "${assets[@]}" \
-              --title "Syncra ${version}" \
-              --notes-file release-body.md \
-              --verify-tag \
-              --prerelease
+            draft="$(gh release view "${RELEASE_TAG}" --json isDraft --jq .isDraft)"
+            if [[ "${draft}" != "true" ]]; then
+              echo "Release ${RELEASE_TAG} is already published and cannot be modified." >&2
+              exit 1
+            fi
+            echo "Resuming draft release ${RELEASE_TAG}."
           else
-            gh release create "${RELEASE_TAG}" "${assets[@]}" \
-              --title "Syncra ${version}" \
-              --notes-file release-body.md \
-              --verify-tag \
-              --latest
+            create_args=(
+              --draft
+              --title "Syncra ${version}"
+              --notes-file release-body.md
+              --verify-tag
+            )
+            if [[ "${version}" == *-* ]]; then
+              create_args+=(--prerelease)
+            fi
+            gh release create "${RELEASE_TAG}" "${create_args[@]}"
           fi
+
+          gh release upload "${RELEASE_TAG}" "${assets[@]}" --clobber
+          gh release edit "${RELEASE_TAG}" --draft=false
