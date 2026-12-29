@@ -44,6 +44,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Validated IPC requests with zod schemas and exposed only a typed preload bridge.
 - Added checksum-verified source builds for the bundled rsync and attached the matching source tarball to releases.
 - Added CI, CodeQL, dependency review, Dependabot, and release workflows.
+- Pinned patched versions of transitive build-tool dependencies, including tar, minimatch, and semver.
 
 ### Documentation
 

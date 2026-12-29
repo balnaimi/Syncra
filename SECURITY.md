@@ -64,6 +64,7 @@ Custom SSH commands are an explicit feature: if you enter a command, Syncra will
 - Releases are built from tagged source in GitHub Actions.
 - The bundled rsync binary is compiled from a checksum-verified upstream tarball; the matching source is attached to every release.
 - Each release publishes a `SHA256SUMS` file.
+- Build-time dependencies are audited, and transitive tooling is pinned to patched versions with `npm overrides` where upstream packages lag.
 - CodeQL, dependency review, Dependabot, and secret scanning are configured for the repository.
 - Release packages are not currently code-signed. Verify checksums before installing. Signing and build-provenance attestations are planned.
 
