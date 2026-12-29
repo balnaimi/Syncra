@@ -162,6 +162,7 @@ export interface PublicSettings {
   theme: ThemePreference
   closeBehavior: CloseBehavior
   notifications: boolean
+  autoUpdate: boolean
 }
 
 export interface AppSettings extends PublicSettings {
@@ -188,6 +189,7 @@ export interface AppInfo {
   arch: string
   pauseSupported: boolean
   autoStartSupported: boolean
+  updateSupported: boolean
   homeDir: string
   engine: EngineInfo
   repositoryUrl: string
@@ -207,6 +209,7 @@ export interface UpdateInfo {
   available: boolean
   currentVersion: string
   latestVersion: string
+  tagName: string
   title: string
   notes: string
   publishedAt: string | null
@@ -221,6 +224,9 @@ export interface UpdateCheck {
   info: UpdateInfo | null
   error: string | null
 }
+
+export type UpdateInstallResult =
+  { status: 'installed'; version: string } | { status: 'up-to-date'; version: string }
 
 export interface HistoryExportResult {
   saved: boolean

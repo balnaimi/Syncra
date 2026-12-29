@@ -18,6 +18,7 @@ const bridge: SyncraBridge = {
     info: () => ipcRenderer.invoke(IPC.appInfo),
     locale: (language) => ipcRenderer.invoke(IPC.appLocale, language),
     checkUpdates: () => ipcRenderer.invoke(IPC.appCheckUpdates),
+    installUpdate: () => ipcRenderer.invoke(IPC.appInstallUpdate),
     openExternal: (url) => ipcRenderer.invoke(IPC.appOpenExternal, url),
     openDataFolder: () => ipcRenderer.invoke(IPC.appOpenDataFolder),
     quit: () => ipcRenderer.invoke(IPC.appQuit),

@@ -202,6 +202,10 @@ async function bootstrap(): Promise<void> {
     currentVersion: app.getVersion(),
     logger,
     fetchImpl: (input, init) => net.fetch(input instanceof URL ? input.href : input, init),
+    platform: process.platform,
+    isPackaged: app.isPackaged,
+    appImagePath: process.env.APPIMAGE ?? null,
+    arch: process.arch,
   })
 
   const resourceRoot = app.isPackaged ? process.resourcesPath : join(app.getAppPath(), 'resources')

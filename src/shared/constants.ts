@@ -11,6 +11,10 @@ export const LICENSE_ID = 'GPL-3.0-or-later'
 
 export const UPDATE_REPOSITORY_OWNER = 'balnaimi'
 export const UPDATE_REPOSITORY_NAME = 'Syncra'
+export const UPDATE_RELEASE_WORKFLOW = '.github/workflows/release.yml'
+export const UPDATE_OIDC_ISSUER = 'https://token.actions.githubusercontent.com'
+export const UPDATE_CHECKSUMS_ASSET = 'SHA256SUMS'
+export const UPDATE_CHECKSUMS_SIGNATURE_ASSET = 'SHA256SUMS.sigstore.json'
 
 export const MAX_TRANSFER_EXCLUDES = 100
 export const MAX_EXCLUDE_PATTERN_LENGTH = 1024

@@ -371,7 +371,7 @@
       "system": "System"
     },
     "engineRefresh": "Check again",
-    "updatesHint": "Syncra checks GitHub Releases for new versions.",
+    "updatesHint": "Syncra checks GitHub Releases for new versions and verifies the release checksums with Sigstore.",
     "aboutHint": "Syncra is free and open source.",
     "version": "Version",
     "license": "License",
@@ -385,7 +385,10 @@
     "quitTitle": "Quit Syncra?",
     "quitBody": "Running transfers will be canceled and schedules will stop until you open the app again.",
     "privacy": "Syncra runs entirely on this computer. It only connects to GitHub to check for updates.",
-    "builtWith": "Built with Electron and rsync"
+    "builtWith": "Built with Electron and rsync",
+    "autoUpdate": "Install updates automatically",
+    "autoUpdateHint": "Syncra downloads the signed update, verifies its signature, and installs it on disk. Restart to use it.",
+    "autoUpdateUnsupported": "Automatic updates are available in the packaged Linux AppImage."
   },
   "update": {
     "available": "Update available",
@@ -398,7 +401,12 @@
     "download": "Download",
     "viewRelease": "View release",
     "notes": "Release notes",
-    "published": "Published {{date}}"
+    "published": "Published {{date}}",
+    "install": "Install update",
+    "installing": "Downloading and verifying the signed update…",
+    "installedTitle": "Version {{version}} installed",
+    "installedBody": "Restart Syncra to use the new version.",
+    "installFailed": "Could not install the update"
   },
   "commandPalette": {
     "title": "Quick actions",
@@ -527,7 +535,14 @@
     "invalid_url": "That link is not allowed.",
     "open_external_failed": "Could not open the link.",
     "open_folder_failed": "Could not open the data folder.",
-    "internal_error": "Something went wrong. Check the log for details."
+    "internal_error": "Something went wrong. Check the log for details.",
+    "update_unsupported": "Automatic updates are available in the packaged Linux AppImage.",
+    "update_asset_missing": "The release does not include the files needed for a verified update.",
+    "update_signature_invalid": "The update signature could not be verified.",
+    "update_manifest_invalid": "The signed checksum file is not valid.",
+    "update_download_failed": "Could not download the update.",
+    "update_checksum_mismatch": "The downloaded update does not match its signed checksum.",
+    "update_install_failed": "Could not replace the AppImage with the update."
   },
   "error": {
     "title": "Something went wrong",

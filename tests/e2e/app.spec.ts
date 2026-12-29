@@ -140,6 +140,12 @@ test('navigates with the command palette and changes theme', async ({ page }) =>
   await page.keyboard.press('Enter')
   await expect(page.locator('h1')).toHaveText('Settings')
 
+  await expect(page.getByText('Install updates automatically')).toBeVisible()
+  await expect(page.getByRole('switch', { name: 'Install updates automatically' })).toBeDisabled()
+  await expect(
+    page.getByText('Automatic updates are available in the packaged Linux AppImage.'),
+  ).toBeVisible()
+
   await page.getByRole('button', { name: 'Dark', exact: true }).click()
   await page.waitForFunction(() => document.documentElement.classList.contains('dark'))
   await page.getByRole('button', { name: 'Light', exact: true }).click()

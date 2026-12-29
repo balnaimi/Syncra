@@ -39,4 +39,5 @@ export const DEFAULT_PUBLIC_SETTINGS: PublicSettings = {
   theme: 'system',
   closeBehavior: 'background',
   notifications: true,
+  autoUpdate: true,
 }

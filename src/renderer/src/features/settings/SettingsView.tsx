@@ -63,13 +63,16 @@ export function SettingsView() {
   const autoStart = useAppStore((state) => state.autoStart)
   const updateCheck = useAppStore((state) => state.updateCheck)
   const checkingUpdates = useAppStore((state) => state.checkingUpdates)
+  const updateInstall = useAppStore((state) => state.updateInstall)
   const setLanguage = useAppStore((state) => state.setLanguage)
   const setTheme = useAppStore((state) => state.setTheme)
   const checkUpdates = useAppStore((state) => state.checkUpdates)
+  const installUpdate = useAppStore((state) => state.installUpdate)
   const refreshEngine = useAppStore((state) => state.refreshEngine)
   const setAutoStart = useAppStore((state) => state.setAutoStart)
   const setCloseBehavior = useAppStore((state) => state.setCloseBehavior)
   const setNotifications = useAppStore((state) => state.setNotifications)
+  const setAutoUpdate = useAppStore((state) => state.setAutoUpdate)
   const [quitOpen, setQuitOpen] = useState(false)
 
   const showError = (title: string, error: unknown): void => {
@@ -118,6 +121,8 @@ export function SettingsView() {
       : t('transfer.engine.oldTitle')
 
   const updateInfo = updateCheck?.status === 'available' ? updateCheck.info : null
+  const installingUpdate = updateInstall.status === 'installing'
+  const updateInstalled = updateInstall.status === 'installed'
   const downloadAsset =
     updateInfo?.assets.find((asset) => /\.AppImage$/i.test(asset.name)) ??
     updateInfo?.assets.find((asset) => /\.deb$/i.test(asset.name)) ??
@@ -355,8 +360,31 @@ export function SettingsView() {
         </SettingsSection>
 
         <SettingsSection title={t('settings.sections.updates')} hint={t('settings.updatesHint')}>
+          <div
+            className={cn(
+              'flex items-start justify-between gap-4 rounded-2xl border border-line bg-surface-2/60 p-4',
+              !appInfo.updateSupported && 'opacity-70',
+            )}
+          >
+            <div>
+              <p className="text-sm font-medium text-ink">{t('settings.autoUpdate')}</p>
+              <p className="mt-1 text-xs leading-5 text-ink-3">{t('settings.autoUpdateHint')}</p>
+              {!appInfo.updateSupported && (
+                <p className="mt-1 text-xs leading-5 text-warning">
+                  {t('settings.autoUpdateUnsupported')}
+                </p>
+              )}
+            </div>
+            <Switch
+              checked={settings.autoUpdate}
+              onCheckedChange={(checked) => void setAutoUpdate(checked)}
+              disabled={!appInfo.updateSupported || installingUpdate}
+              label={t('settings.autoUpdate')}
+            />
+          </div>
+
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs text-ink-3">
+            <p className="mt-4 text-xs text-ink-3">
               {t('update.current', { version: appInfo.version })}
             </p>
             <Button
@@ -365,60 +393,110 @@ export function SettingsView() {
               icon={<RefreshCw className="size-3.5" />}
               onClick={() => void checkUpdates(false)}
               loading={checkingUpdates}
-              disabled={checkingUpdates}
+              disabled={checkingUpdates || installingUpdate}
             >
               {checkingUpdates ? t('update.checking') : t('update.check')}
             </Button>
           </div>
 
-          {updateCheck?.status === 'available' && updateInfo && (
-            <div className="mt-4 rounded-2xl border border-brand/25 bg-brand-soft/50 p-4">
-              <div className="flex items-start gap-3">
-                <Download className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-ink">
-                    {t('update.availableTitle', { version: updateInfo.latestVersion })}
-                  </p>
-                  <p className="mt-1 text-xs text-ink-2">{updateInfo.title}</p>
-                  {publishedLabel && (
-                    <p className="mt-1 text-[11px] text-ink-3">
-                      {t('update.published', { date: publishedLabel })}
-                    </p>
-                  )}
-                  {updateInfo.notes && (
-                    <div className="mt-3 rounded-xl border border-line bg-surface/70 p-3">
-                      <p className="text-[11px] font-semibold text-ink-2">{t('update.notes')}</p>
-                      <p className="mt-1 max-h-40 overflow-auto whitespace-pre-line text-xs leading-5 text-ink-3">
-                        {plainTextExcerpt(updateInfo.notes, 800)}
-                      </p>
-                    </div>
-                  )}
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {downloadUrl && (
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        icon={<Download className="size-3.5" />}
-                        onClick={() => void openLink(downloadUrl)}
-                      >
-                        {t('update.download')}
-                      </Button>
-                    )}
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      icon={<ExternalLink className="size-3.5" />}
-                      onClick={() => void openLink(updateInfo.releaseUrl)}
-                    >
-                      {t('update.viewRelease')}
-                    </Button>
-                  </div>
-                </div>
+          {updateInstalled && updateInstall.version && (
+            <div className="mt-4 flex items-start gap-2 rounded-2xl border border-success/25 bg-success/10 p-4 text-sm text-success">
+              <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              <div>
+                <p className="font-medium">
+                  {t('update.installedTitle', { version: updateInstall.version })}
+                </p>
+                <p className="mt-1 text-xs leading-5 text-ink-2">{t('update.installedBody')}</p>
               </div>
             </div>
           )}
 
-          {updateCheck?.status === 'up-to-date' && (
+          {installingUpdate && (
+            <div className="mt-4 flex items-start gap-2 rounded-2xl border border-brand/25 bg-brand-soft/50 p-4 text-sm text-ink">
+              <RefreshCw
+                className="mt-0.5 size-4 shrink-0 animate-spin text-brand"
+                aria-hidden="true"
+              />
+              <p className="font-medium">{t('update.installing')}</p>
+            </div>
+          )}
+
+          {updateCheck?.status === 'available' &&
+            updateInfo &&
+            !updateInstalled &&
+            !installingUpdate && (
+              <div className="mt-4 rounded-2xl border border-brand/25 bg-brand-soft/50 p-4">
+                <div className="flex items-start gap-3">
+                  <Download className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold text-ink">
+                      {t('update.availableTitle', { version: updateInfo.latestVersion })}
+                    </p>
+                    <p className="mt-1 text-xs text-ink-2">{updateInfo.title}</p>
+                    {publishedLabel && (
+                      <p className="mt-1 text-[11px] text-ink-3">
+                        {t('update.published', { date: publishedLabel })}
+                      </p>
+                    )}
+                    {updateInfo.notes && (
+                      <div className="mt-3 rounded-xl border border-line bg-surface/70 p-3">
+                        <p className="text-[11px] font-semibold text-ink-2">{t('update.notes')}</p>
+                        <p className="mt-1 max-h-40 overflow-auto whitespace-pre-line text-xs leading-5 text-ink-3">
+                          {plainTextExcerpt(updateInfo.notes, 800)}
+                        </p>
+                      </div>
+                    )}
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {appInfo.updateSupported ? (
+                        <Button
+                          variant="primary"
+                          size="sm"
+                          icon={<Download className="size-3.5" />}
+                          onClick={() => void installUpdate()}
+                        >
+                          {t('update.install')}
+                        </Button>
+                      ) : (
+                        downloadUrl && (
+                          <Button
+                            variant="primary"
+                            size="sm"
+                            icon={<Download className="size-3.5" />}
+                            onClick={() => void openLink(downloadUrl)}
+                          >
+                            {t('update.download')}
+                          </Button>
+                        )
+                      )}
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        icon={<ExternalLink className="size-3.5" />}
+                        onClick={() => void openLink(updateInfo.releaseUrl)}
+                      >
+                        {t('update.viewRelease')}
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+          {updateInstall.status === 'error' && (
+            <div className="mt-4 flex items-start gap-2 rounded-2xl border border-danger/25 bg-danger/10 p-4 text-sm text-danger">
+              <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              <div>
+                <p>{t('update.installFailed')}</p>
+                {updateInstall.error && (
+                  <p className="mt-1 whitespace-pre-line break-words text-xs leading-5 text-ink-2">
+                    {updateInstall.error}
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
+
+          {updateCheck?.status === 'up-to-date' && !updateInstalled && (
             <div className="mt-4 flex items-center gap-2 rounded-2xl border border-success/25 bg-success/10 p-4 text-sm text-success">
               <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
               {t('update.upToDate')}

@@ -26,6 +26,7 @@ describe('SettingsService', () => {
       theme: 'system',
       closeBehavior: 'background',
       notifications: true,
+      autoUpdate: true,
     })
     expect(service.wasBackgroundNotified()).toBe(false)
   })
@@ -37,17 +38,20 @@ describe('SettingsService', () => {
       theme: 'dark',
       closeBehavior: 'ask',
       notifications: false,
+      autoUpdate: false,
     })
     expect(next).toMatchObject({
       language: 'ar',
       theme: 'dark',
       closeBehavior: 'ask',
       notifications: false,
+      autoUpdate: false,
     })
 
     const reloaded = new SettingsService(filePath, nullLogger)
     expect(reloaded.getPublic().language).toBe('ar')
     expect(reloaded.getPublic().theme).toBe('dark')
+    expect(reloaded.getPublic().autoUpdate).toBe(false)
   })
 
   it('rejects invalid settings patches', () => {

@@ -36,6 +36,7 @@ export const api = {
     info: () => unwrap(window.syncra.app.info()),
     locale: (language: Language) => unwrap(window.syncra.app.locale(language)),
     checkUpdates: () => unwrap(window.syncra.app.checkUpdates()),
+    installUpdate: () => unwrap(window.syncra.app.installUpdate()),
     openExternal: (url: string) => unwrap(window.syncra.app.openExternal(url)),
     openDataFolder: () => unwrap(window.syncra.app.openDataFolder()),
     quit: () => unwrap(window.syncra.app.quit()),

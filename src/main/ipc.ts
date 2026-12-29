@@ -115,6 +115,7 @@ function buildAppInfo(): AppInfo {
     arch: process.arch,
     pauseSupported: process.platform !== 'win32',
     autoStartSupported: context.autoStart.isSupported(),
+    updateSupported: context.updates.isInstallSupported(),
     homeDir: homedir(),
     engine: context.jobs.getEngineInfo(),
     repositoryUrl: REPOSITORY_URL,
@@ -211,6 +212,7 @@ export function registerIpcHandlers(ipcContext: IpcContext): void {
     return catalog
   })
   register(IPC.appCheckUpdates, () => context.updates.check())
+  register(IPC.appInstallUpdate, () => context.updates.installUpdate())
   register(IPC.appOpenExternal, async (_event, payload) => {
     const url = parseWith(openExternalSchema, payload)
     if (!isHttpUrl(url)) throw new AppError('invalid_url')

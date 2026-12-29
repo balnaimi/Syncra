@@ -18,6 +18,7 @@ import type {
   TransferStartInput,
   TranslationCatalog,
   UpdateCheck,
+  UpdateInstallResult,
 } from './types'
 
 export interface SyncraBridge {
@@ -25,6 +26,7 @@ export interface SyncraBridge {
     info(): Promise<IpcResult<AppInfo>>
     locale(language: Language): Promise<IpcResult<TranslationCatalog>>
     checkUpdates(): Promise<IpcResult<UpdateCheck>>
+    installUpdate(): Promise<IpcResult<UpdateInstallResult>>
     openExternal(url: string): Promise<IpcResult<void>>
     openDataFolder(): Promise<IpcResult<void>>
     quit(): Promise<IpcResult<void>>

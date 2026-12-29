@@ -383,7 +383,7 @@
       "system": "النظام"
     },
     "engineRefresh": "تحقق مرة أخرى",
-    "updatesHint": "يتحقق Syncra من إصدارات GitHub الجديدة.",
+    "updatesHint": "يتحقق Syncra من إصدارات GitHub Releases الجديدة ويتحقق من مجاميع الإصدار عبر Sigstore.",
     "aboutHint": "Syncra مجاني ومفتوح المصدر.",
     "version": "الإصدار",
     "license": "الترخيص",
@@ -397,7 +397,10 @@
     "quitTitle": "إغلاق Syncra؟",
     "quitBody": "ستُلغى عمليات النقل الجارية وستتوقف الجداول حتى تفتح التطبيق مرة أخرى.",
     "privacy": "يعمل Syncra بالكامل على هذا الجهاز. يتصل بـ GitHub فقط للتحقق من التحديثات.",
-    "builtWith": "مبني باستخدام Electron وrsync"
+    "builtWith": "مبني باستخدام Electron وrsync",
+    "autoUpdate": "تثبيت التحديثات تلقائيًا",
+    "autoUpdateHint": "ينزّل Syncra التحديث الموقّع ويتحقق من توقيعه ويثبّته على القرص. أعد التشغيل لاستخدامه.",
+    "autoUpdateUnsupported": "التحديث التلقائي متاح في حزمة AppImage المجهّزة لنظام Linux."
   },
   "update": {
     "available": "يتوفر تحديث",
@@ -410,7 +413,12 @@
     "download": "تنزيل",
     "viewRelease": "عرض الإصدار",
     "notes": "ملاحظات الإصدار",
-    "published": "نُشر {{date}}"
+    "published": "نُشر {{date}}",
+    "install": "تثبيت التحديث",
+    "installing": "جارٍ تنزيل التحديث الموقّع والتحقق منه…",
+    "installedTitle": "تم تثبيت الإصدار {{version}}",
+    "installedBody": "أعد تشغيل Syncra لاستخدام الإصدار الجديد.",
+    "installFailed": "تعذّر تثبيت التحديث"
   },
   "commandPalette": {
     "title": "إجراءات سريعة",
@@ -543,7 +551,14 @@
     "invalid_url": "هذا الرابط غير مسموح.",
     "open_external_failed": "تعذّر فتح الرابط.",
     "open_folder_failed": "تعذّر فتح مجلد البيانات.",
-    "internal_error": "حدث خطأ ما. راجع السجل للحصول على التفاصيل."
+    "internal_error": "حدث خطأ ما. راجع السجل للحصول على التفاصيل.",
+    "update_unsupported": "التحديث التلقائي متاح في حزمة AppImage المجهّزة لنظام Linux.",
+    "update_asset_missing": "لا يتضمن الإصدار الملفات اللازمة لتحديث موثّق.",
+    "update_signature_invalid": "تعذّر التحقق من توقيع التحديث.",
+    "update_manifest_invalid": "ملف المجاميع الموقّع غير صالح.",
+    "update_download_failed": "تعذّر تنزيل التحديث.",
+    "update_checksum_mismatch": "التحديث المنزّل لا يطابق المجموع الموقّع.",
+    "update_install_failed": "تعذّر استبدال AppImage بالتحديث."
   },
   "error": {
     "title": "حدث خطأ ما",

@@ -2,6 +2,7 @@ export const IPC = {
   appInfo: 'syncra:app:info',
   appLocale: 'syncra:app:locale',
   appCheckUpdates: 'syncra:app:check-updates',
+  appInstallUpdate: 'syncra:app:install-update',
   appOpenExternal: 'syncra:app:open-external',
   appOpenDataFolder: 'syncra:app:open-data-folder',
   appQuit: 'syncra:app:quit',

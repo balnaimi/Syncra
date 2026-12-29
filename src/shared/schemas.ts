@@ -47,6 +47,7 @@ export const settingsPatchSchema = z.strictObject({
   theme: themeSchema.optional(),
   closeBehavior: closeBehaviorSchema.optional(),
   notifications: z.boolean().optional(),
+  autoUpdate: z.boolean().optional(),
 })
 
 export const selectPathKindSchema = z.enum(['file', 'directory'])

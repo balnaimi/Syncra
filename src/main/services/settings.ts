@@ -16,6 +16,7 @@ const storedSettingsSchema = z.object({
   theme: themeSchema.catch(DEFAULT_PUBLIC_SETTINGS.theme),
   closeBehavior: closeBehaviorSchema.catch(DEFAULT_PUBLIC_SETTINGS.closeBehavior),
   notifications: z.boolean().catch(DEFAULT_PUBLIC_SETTINGS.notifications),
+  autoUpdate: z.boolean().catch(DEFAULT_PUBLIC_SETTINGS.autoUpdate),
   backgroundNotified: z.boolean().catch(false),
 })
 
@@ -29,6 +30,7 @@ export function toPublicSettings(settings: AppSettings): PublicSettings {
     theme: settings.theme,
     closeBehavior: settings.closeBehavior,
     notifications: settings.notifications,
+    autoUpdate: settings.autoUpdate,
   }
 }
 
@@ -67,6 +69,7 @@ export class SettingsService {
     if (parsed.data.theme !== undefined) next.theme = parsed.data.theme
     if (parsed.data.closeBehavior !== undefined) next.closeBehavior = parsed.data.closeBehavior
     if (parsed.data.notifications !== undefined) next.notifications = parsed.data.notifications
+    if (parsed.data.autoUpdate !== undefined) next.autoUpdate = parsed.data.autoUpdate
 
     try {
       this.store.write(next)
