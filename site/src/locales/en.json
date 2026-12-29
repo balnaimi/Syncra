@@ -32,6 +32,10 @@
       "private": "No telemetry",
       "verify": "Signed releases",
       "rtl": "Full RTL support"
+    },
+    "intended": {
+      "title": "For personal use and learning",
+      "body": "Syncra is a personal project. It remains free software under GPL-3.0-or-later."
     }
   },
   "stats": {

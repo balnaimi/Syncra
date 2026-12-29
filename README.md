@@ -12,6 +12,8 @@ Syncra is an offline-first desktop studio for copying, mirroring, and moving fil
 
 Version 2.2.0 adds Simple and Advanced interface modes and a bilingual in-app user guide. Syncra opens in Simple mode, with Copy and Sync as the primary actions, and switches to the full set of options at any time. It is built with Electron 45, React 19, TypeScript 7, Vite 8, Tailwind CSS 4, and rsync 3.5.3.
 
+> **For personal use and learning.** Syncra is a personal project. It remains free software under GPL-3.0-or-later; see [License](#license).
+
 <p align="center">
   <img src="docs/screenshots/transfer-light.png" alt="Syncra transfer screen in the light theme" width="900" />
 </p>

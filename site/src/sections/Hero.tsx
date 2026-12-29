@@ -1,4 +1,4 @@
-import { Download, Languages, ShieldCheck, Sparkles, WifiOff } from 'lucide-react'
+import { Download, GraduationCap, Languages, ShieldCheck, Sparkles, WifiOff } from 'lucide-react'
 import { GitHubMark } from '../components/GitHubMark'
 import { APP_VERSION, REPOSITORY_URL } from '../lib/constants'
 import { useSiteI18n } from '../lib/i18n'
@@ -70,6 +70,14 @@ export function Hero() {
               )
             })}
           </ul>
+
+          <div className="mt-6 flex max-w-xl items-start gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] px-4 py-3">
+            <GraduationCap className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
+            <div>
+              <p className="text-sm font-medium text-ink">{t('hero.intended.title')}</p>
+              <p className="mt-1 text-xs leading-5 text-ink-3">{t('hero.intended.body')}</p>
+            </div>
+          </div>
         </div>
 
         <figure className="relative">
