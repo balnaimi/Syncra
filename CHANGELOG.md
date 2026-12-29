@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-29
+
 ### Added
 
 - A Simple interface, enabled by default, that narrows the transfer screen to Copy and Sync with safe default options.
@@ -92,6 +94,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added the README, GPL-3.0-or-later license, privacy policy, security policy, third-party notices, contributing guide, code of conduct, roadmap, support guide, and release changelog.
 
-[Unreleased]: https://github.com/balnaimi/Syncra/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/balnaimi/Syncra/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/balnaimi/Syncra/releases/tag/v2.2.0
 [2.1.0]: https://github.com/balnaimi/Syncra/releases/tag/v2.1.0
 [2.0.0]: https://github.com/balnaimi/Syncra/releases/tag/v2.0.0

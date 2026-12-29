@@ -1,7 +1,7 @@
 {
   "name": "syncra",
   "productName": "Syncra",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "A fast, private, offline-first file sync and transfer studio powered by rsync.",
   "private": true,
   "license": "GPL-3.0-or-later",
