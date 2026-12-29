@@ -28,6 +28,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Update downloads are written to a temporary file in the AppImage directory, verified, and then atomically renamed with the existing executable permissions preserved.
 - Added the `sigstore` 5.0.3 client (Apache-2.0) and its transitive dependencies; `npm audit` still reports zero known vulnerabilities.
 
+### Fixed
+
+- Creating a schedule no longer shows it twice when the scheduler's change event arrives before the create response.
+
 ## [2.0.0] - 2026-12-29
 
 ### Added

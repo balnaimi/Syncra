@@ -50,7 +50,13 @@ export const useSchedulesStore = create<SchedulesState>((set) => ({
 
   create: async (input) => {
     const created = await api.schedules.create(input)
-    set((state) => ({ schedules: [...state.schedules, created] }))
+    set((state) => ({
+      // The scheduler broadcasts the new list before the IPC response
+      // arrives. Avoid showing the schedule twice in that ordering.
+      schedules: state.schedules.some((schedule) => schedule.id === created.id)
+        ? state.schedules
+        : [...state.schedules, created],
+    }))
     return created
   },
 
