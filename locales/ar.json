@@ -1,0 +1,572 @@
+{
+  "app": {
+    "name": "Syncra",
+    "tagline": "استوديو خاص لمزامنة الملفات",
+    "description": "أداة سريعة وخاصة تعمل دون اتصال لمزامنة ونقل الملفات، مبنية على rsync."
+  },
+  "common": {
+    "cancel": "إلغاء",
+    "close": "إغلاق",
+    "save": "حفظ",
+    "delete": "حذف",
+    "remove": "إزالة",
+    "retry": "إعادة المحاولة",
+    "confirm": "تأكيد",
+    "yes": "نعم",
+    "no": "لا",
+    "loading": "جارٍ التحميل",
+    "unknown": "غير معروف",
+    "optional": "اختياري"
+  },
+  "navigation": {
+    "workspace": "مساحة العمل",
+    "automation": "الأتمتة",
+    "system": "النظام",
+    "transfer": "عملية جديدة",
+    "activity": "العمليات",
+    "history": "السجل",
+    "schedules": "الجدولة",
+    "presets": "القوالب",
+    "settings": "الإعدادات"
+  },
+  "topbar": {
+    "quickActions": "إجراءات سريعة",
+    "quickActionsHint": "ابحث في الصفحات والإجراءات",
+    "activeTransfers_zero": "لا عمليات نشطة",
+    "activeTransfers_one": "عملية واحدة نشطة",
+    "activeTransfers_two": "عمليتان نشطتان",
+    "activeTransfers_few": "{{count}} عمليات نشطة",
+    "activeTransfers_many": "{{count}} عملية نشطة",
+    "activeTransfers_other": "{{count}} عملية نشطة",
+    "switchLanguage": "تغيير اللغة",
+    "switchTo": "التبديل إلى {{language}}",
+    "themeLabel": "المظهر: {{theme}}",
+    "changeTheme": "تغيير المظهر",
+    "language": "اللغة"
+  },
+  "languages": {
+    "english": "English",
+    "arabic": "العربية"
+  },
+  "theme": {
+    "system": "النظام",
+    "light": "فاتح",
+    "dark": "داكن"
+  },
+  "sidebar": {
+    "version": "الإصدار {{version}}",
+    "updateAvailable": "الإصدار {{version}} متاح"
+  },
+  "status": {
+    "queued": "في الانتظار",
+    "running": "قيد التشغيل",
+    "paused": "متوقف مؤقتًا",
+    "verifying": "جارٍ التحقق",
+    "canceling": "جارٍ الإلغاء",
+    "completed": "مكتمل",
+    "failed": "فشل",
+    "canceled": "ملغي"
+  },
+  "chips": {
+    "checksum": "المجموع الاختباري",
+    "verify": "تحقق",
+    "preview": "معاينة",
+    "symlinks": "الروابط الرمزية",
+    "compress": "ضغط",
+    "remote": "بعيد",
+    "scheduled": "مجدول",
+    "limit": "الحد {{value}} KB/s",
+    "excludes_zero": "بدون استبعادات",
+    "excludes_one": "استبعاد واحد",
+    "excludes_two": "استبعادان",
+    "excludes_few": "{{count}} استبعادات",
+    "excludes_many": "{{count}} استبعادًا",
+    "excludes_other": "{{count}} استبعاد"
+  },
+  "progress": {
+    "speed": "السرعة",
+    "remaining": "الوقت المتبقي",
+    "files": "الملفات",
+    "size": "الحجم",
+    "currentFile": "الملف الحالي",
+    "verifying": "جارٍ التحقق من سلامة الملفات…",
+    "duration": "المدة"
+  },
+  "transfer": {
+    "eyebrow": "عملية جديدة",
+    "title": "انقل ملفاتك بثقة",
+    "subtitle": "اختر المصدر والوجهة، ودع Syncra يتولى الباقي.",
+    "paths": "المسارات",
+    "pathsHint": "استخدم مسارات مطلقة أو ~ لمجلد المنزل. المسارات البعيدة بالصيغة host:path.",
+    "source": "من",
+    "sourceHint": "مجلد أو ملف أو مسار بعيد",
+    "sourcePlaceholder": "/home/user/Documents أو user@host:/srv/data",
+    "destination": "إلى",
+    "destinationHint": "مجلد أو مسار بعيد",
+    "destinationPlaceholder": "/mnt/backup أو user@host:/srv/backup",
+    "browseFolder": "تصفح المجلدات",
+    "browseFile": "تصفح الملفات",
+    "remote": "بعيد",
+    "swap": "تبديل المصدر والوجهة",
+    "drop": "أفلت هنا لاستخدام هذا المسار",
+    "settings": "إعدادات النقل",
+    "mode": "الوضع",
+    "modeHint": "اختر كيف يتعامل Syncra مع الوجهة.",
+    "modes": {
+      "copy": "نسخ",
+      "mirror": "مطابقة",
+      "move": "نقل"
+    },
+    "modeHints": {
+      "copy": "انسخ الملفات دون حذف أي شيء في الوجهة.",
+      "mirror": "اجعل الوجهة تطابق المصدر تمامًا.",
+      "move": "انسخ الملفات ثم أزلها من المصدر."
+    },
+    "conflict": "إذا كان الملف موجودًا مسبقًا",
+    "conflicts": {
+      "overwrite": "استبدال",
+      "skip": "تخطي الموجود",
+      "rename": "نسخ احتياطي للقديم",
+      "update": "الإبقاء على الأحدث"
+    },
+    "conflictHints": {
+      "overwrite": "استبدل ملف الوجهة.",
+      "skip": "أبقِ ملف الوجهة الموجود.",
+      "rename": "احتفظ بنسخة احتياطية من الملف القديم.",
+      "update": "استبدل فقط إذا كان ملف المصدر أحدث."
+    },
+    "optionsTitle": "الخيارات",
+    "optionsHint": "اضبط طريقة مقارنة الملفات ونقلها.",
+    "options": {
+      "checksum": "مقارنة المجاميع الاختبارية",
+      "verifyAfter": "التحقق بعد النقل",
+      "dryRun": "معاينة فقط",
+      "followSymlinks": "تتبّع الروابط الرمزية",
+      "compress": "ضغط أثناء النقل"
+    },
+    "optionHints": {
+      "checksum": "اقرأ محتوى الملفات بدلًا من الاعتماد على الحجم والتواريخ.",
+      "verifyAfter": "أعد فحص الوجهة بالمجاميع الاختبارية وأوقف العملية عند وجود اختلافات.",
+      "dryRun": "اعرض ما سيحدث دون كتابة أي ملفات.",
+      "followSymlinks": "انسخ هدف الرابط بدلًا من الرابط نفسه.",
+      "compress": "قلّل استهلاك الشبكة في العمليات البعيدة."
+    },
+    "verifyUnavailable": "التحقق متاح مع وضع النسخ أو المطابقة، وسياسة الاستبدال، وإيقاف المعاينة.",
+    "advanced": "خيارات متقدمة",
+    "exclude": "أنماط الاستبعاد",
+    "excludeHint": "نمط واحد في كل سطر، مثل .cache أو *.tmp.",
+    "excludePlaceholder": ".cache\n*.tmp\nnode_modules",
+    "bandwidth": "حد السرعة",
+    "bandwidthHint": "بالكيلوبايت/ث. اتركه فارغًا بلا حد.",
+    "bandwidthPlaceholder": "بلا حد",
+    "bandwidthUnit": "KB/s",
+    "ssh": "أمر SSH مخصص",
+    "sshHint": "يُستخدم فقط للمسارات البعيدة. اتركه فارغًا لاستخدام ssh الافتراضي.",
+    "sshPlaceholder": "ssh -p 2222",
+    "start": "ابدأ النقل",
+    "schedule": "جدولة",
+    "savePreset": "حفظ كقالب",
+    "reset": "إعادة ضبط",
+    "summary": {
+      "title": "الملخص",
+      "ready": "جاهز للبدء",
+      "incomplete": "أضف مصدرًا ووجهة",
+      "engineUnavailable": "rsync غير متوفر",
+      "destructive": "هذا الوضع قد يحذف ملفات."
+    },
+    "live": {
+      "title": "مباشر",
+      "empty": "لا يوجد شيء قيد التنفيذ",
+      "emptyHint": "ابدأ عملية نقل لتظهر بيانات التقدم هنا.",
+      "viewAll": "عرض جميع العمليات",
+      "queued_zero": "لا عمليات في الانتظار",
+      "queued_one": "عملية واحدة في الانتظار",
+      "queued_two": "عمليتان في الانتظار",
+      "queued_few": "{{count}} عمليات في الانتظار",
+      "queued_many": "{{count}} عملية في الانتظار",
+      "queued_other": "{{count}} عملية في الانتظار",
+      "nextSchedule": "الموعد المجدول التالي"
+    },
+    "recent": {
+      "title": "الأخيرة",
+      "empty": "لا توجد عمليات بعد",
+      "viewAll": "فتح السجل"
+    },
+    "engine": {
+      "missingTitle": "لم يتم العثور على rsync",
+      "missingBody": "ثبّت rsync عبر مدير الحزم ثم أعد تشغيل Syncra.",
+      "oldTitle": "إصدار rsync قديم جدًا",
+      "oldBody": "يحتاج Syncra إلى rsync 3.1 أو أحدث. الإصدار المكتشف: {{version}}.",
+      "refresh": "تحقق مرة أخرى"
+    },
+    "swapShort": "تبديل"
+  },
+  "activity": {
+    "title": "العمليات",
+    "subtitle": "العمل الجاري والنتائج الأخيرة من هذه الجلسة.",
+    "sections": {
+      "active": "قيد التنفيذ",
+      "queue": "في الانتظار",
+      "finished": "انتهت في هذه الجلسة"
+    },
+    "emptyTitle": "لا توجد عمليات نشطة",
+    "emptyBody": "ابدأ عملية جديدة وستظهر هنا.",
+    "emptyAction": "عملية جديدة",
+    "pause": "إيقاف مؤقت",
+    "resume": "استئناف",
+    "cancel": "إلغاء",
+    "removeFromQueue": "إزالة من الانتظار",
+    "runAgain": "تشغيل مرة أخرى",
+    "details": "التفاصيل",
+    "hideDetails": "إخفاء التفاصيل",
+    "errorDetails": "التفاصيل التقنية",
+    "unknownError": "لم تُبلَّغ تفاصيل إضافية.",
+    "queuePosition": "الترتيب {{position}} في قائمة الانتظار",
+    "cancelTitle": "إلغاء عملية النقل؟",
+    "cancelBody": "ستبقى الملفات الجزئية التي كُتبت في الوجهة.",
+    "removeTitle": "إزالة من قائمة الانتظار؟",
+    "removeBody": "لم تبدأ هذه العملية بعد.",
+    "dryRunFinished": "اكتملت المعاينة. لم تُكتب أي ملفات.",
+    "cancelConfirm": "إلغاء النقل"
+  },
+  "history": {
+    "title": "السجل",
+    "subtitle": "كل عملية نقل اكتملت أو فشلت أو أُلغيت.",
+    "emptyTitle": "لا يوجد سجل بعد",
+    "emptyBody": "ستظهر عمليات النقل المكتملة هنا.",
+    "noResults": "لا توجد عمليات تطابق هذه المرشحات.",
+    "searchPlaceholder": "ابحث في الأسماء أو المسارات",
+    "filterAll": "الكل",
+    "clear": "مسح السجل",
+    "clearTitle": "مسح كل السجل؟",
+    "clearBody": "سيؤدي هذا إلى حذف كل سجلات النقل المحفوظة. لن تتأثر القوالب والمهام المجدولة.",
+    "cleared": "تم مسح السجل",
+    "export": "تصدير CSV",
+    "exportTitle": "تصدير السجل",
+    "exportFailed": "تعذّر تصدير السجل",
+    "exported": "تم تصدير السجل",
+    "columns": {
+      "started": "بدأت",
+      "transfer": "العملية",
+      "mode": "الوضع",
+      "status": "الحالة",
+      "files": "الملفات",
+      "size": "الحجم",
+      "duration": "المدة"
+    },
+    "csv": {
+      "startedAt": "وقت البدء",
+      "finishedAt": "وقت الانتهاء",
+      "status": "الحالة",
+      "label": "الاسم",
+      "source": "المصدر",
+      "destination": "الوجهة",
+      "mode": "الوضع",
+      "files": "الملفات",
+      "bytes": "البايتات",
+      "durationMs": "المدة (مللي ثانية)",
+      "scheduled": "مجدول",
+      "dryRun": "معاينة",
+      "errorCode": "رمز الخطأ",
+      "errorDetail": "تفاصيل الخطأ"
+    },
+    "exportDialog": {
+      "title": "تصدير السجل",
+      "filter": "ملفات CSV"
+    }
+  },
+  "schedules": {
+    "title": "الجدولة",
+    "subtitle": "شغّل عمليات النقل تلقائيًا دون فتح التطبيق.",
+    "new": "جدولة جديدة",
+    "emptyTitle": "لا توجد مهام مجدولة",
+    "emptyBody": "أنشئ جدولة لتشغيل عملية نقل تلقائيًا.",
+    "emptyAction": "إنشاء جدولة",
+    "enabled": "مفعّلة",
+    "paused": "متوقفة",
+    "nextRun": "التشغيل التالي",
+    "noNextRun": "غير مجدولة",
+    "cron": "كرون",
+    "runNow": "تشغيل الآن",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "deleteTitle": "حذف هذه الجدولة؟",
+    "deleteBody": "ستتوقف الجدولة عن العمل. سيبقى السجل الحالي.",
+    "deleted": "تم حذف الجدولة",
+    "created": "تم إنشاء الجدولة",
+    "updated": "تم تحديث الجدولة"
+  },
+  "scheduleDialog": {
+    "title": "جدولة عملية نقل",
+    "editTitle": "تعديل الجدولة",
+    "subtitle": "اختر متى يجب أن تعمل عملية النقل هذه تلقائيًا.",
+    "name": "الاسم",
+    "namePlaceholder": "نسخة احتياطية ليلية",
+    "nameRequired": "أعطِ الجدولة اسمًا.",
+    "defaultName": "عملية نقل مجدولة",
+    "cron": "تعبير الكرون",
+    "cronHint": "خمسة حقول: الدقيقة، الساعة، اليوم، الشهر، يوم الأسبوع. مثال: 0 2 * * * يعني كل يوم الساعة 02:00.",
+    "cronPlaceholder": "0 2 * * *",
+    "cronInvalid": "أدخل تعبير كرون صالحًا.",
+    "quick": {
+      "hourly": "كل ساعة",
+      "daily": "كل يوم الساعة 02:00",
+      "weekly": "كل أحد الساعة 03:00",
+      "monthly": "أول يوم من الشهر الساعة 04:00"
+    },
+    "nextRuns": "التشغيلات القادمة",
+    "noNextRuns": "لا توجد تشغيلات قادمة",
+    "enabled": "مفعّلة فورًا",
+    "transfer": "إعدادات النقل",
+    "save": "حفظ الجدولة",
+    "saveChanges": "حفظ التغييرات"
+  },
+  "presets": {
+    "title": "القوالب",
+    "subtitle": "إعدادات نقل قابلة لإعادة الاستخدام للأماكن التي تستخدمها كثيرًا.",
+    "emptyTitle": "لا توجد قوالب بعد",
+    "emptyBody": "احفظ عملية نقل من شاشة الإنشاء لإعادة استخدامها بنقرة واحدة.",
+    "emptyAction": "عملية جديدة",
+    "load": "تحميل",
+    "runNow": "تشغيل الآن",
+    "delete": "حذف",
+    "deleteTitle": "حذف هذا القالب؟",
+    "deleteBody": "سيُزال الإعداد المحفوظ. لن تتأثر المهام المجدولة.",
+    "deleted": "تم حذف القالب",
+    "savedAt": "حُفظ {{time}}"
+  },
+  "presetDialog": {
+    "title": "حفظ قالب",
+    "subtitle": "أعطِ إعداد النقل هذا اسمًا يسهل عليك تمييزه.",
+    "name": "اسم القالب",
+    "placeholder": "أرشيف أسبوعي",
+    "nameRequired": "أعطِ القالب اسمًا.",
+    "save": "حفظ القالب",
+    "update": "تحديث القالب",
+    "exists": "يوجد قالب بهذا الاسم. سيؤدي الحفظ إلى تحديثه.",
+    "saved": "تم حفظ القالب",
+    "updated": "تم تحديث القالب"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "subtitle": "اجعل Syncra يعمل كما يناسبك.",
+    "sections": {
+      "appearance": "المظهر",
+      "language": "اللغة",
+      "behavior": "السلوك",
+      "startup": "بدء التشغيل",
+      "notifications": "الإشعارات",
+      "engine": "محرّك النقل",
+      "updates": "التحديثات",
+      "about": "حول"
+    },
+    "appearanceHint": "اختر شكل Syncra.",
+    "languageHint": "يُطبّق فورًا ويُحفظ للمرة القادمة.",
+    "closeBehavior": "عند إغلاق النافذة",
+    "closeBackground": "استمر في العمل بالخلفية",
+    "closeQuit": "إغلاق Syncra",
+    "closeAsk": "اسألني في كل مرة",
+    "closeHint": "العمل في الخلفية يُبقي المهام المجدولة نشطة.",
+    "autoStart": "تشغيل Syncra عند تسجيل الدخول",
+    "autoStartHint": "يبدأ Syncra مخفيًا ويُبقي عمليات النقل المجدولة تعمل.",
+    "autoStartUnsupported": "بدء التشغيل التلقائي متاح في حزم Linux المبنية.",
+    "notifications": "إشعارات سطح المكتب",
+    "notificationsHint": "احصل على إشعار عند انتهاء عملية نقل في الخلفية.",
+    "engineHint": "المحرّك المستخدم لمقارنة الملفات ونقلها.",
+    "engineReady": "rsync {{version}} جاهز",
+    "engineMissing": "غير موجود",
+    "engineMissingHint": "ثبّت rsync لتمكين عمليات النقل.",
+    "engineSource": "المصدر",
+    "engineSources": {
+      "env": "مسار مخصص",
+      "bundled": "مرفق مع Syncra",
+      "system": "النظام"
+    },
+    "engineRefresh": "تحقق مرة أخرى",
+    "updatesHint": "يتحقق Syncra من إصدارات GitHub الجديدة.",
+    "aboutHint": "Syncra مجاني ومفتوح المصدر.",
+    "version": "الإصدار",
+    "license": "الترخيص",
+    "website": "الموقع",
+    "repository": "GitHub",
+    "contact": "التواصل",
+    "dataFolder": "فتح مجلد البيانات",
+    "dataFolderOpened": "تم فتح مجلد البيانات",
+    "dataFolderFailed": "تعذّر فتح مجلد البيانات",
+    "quit": "إغلاق Syncra",
+    "quitTitle": "إغلاق Syncra؟",
+    "quitBody": "ستُلغى عمليات النقل الجارية وستتوقف الجداول حتى تفتح التطبيق مرة أخرى.",
+    "privacy": "يعمل Syncra بالكامل على هذا الجهاز. يتصل بـ GitHub فقط للتحقق من التحديثات.",
+    "builtWith": "مبني باستخدام Electron وrsync"
+  },
+  "update": {
+    "available": "يتوفر تحديث",
+    "availableTitle": "الإصدار {{version}} متاح",
+    "current": "أنت تستخدم الإصدار {{version}}",
+    "upToDate": "أنت على أحدث إصدار",
+    "error": "تعذّر التحقق من التحديثات",
+    "check": "التحقق من التحديثات",
+    "checking": "جارٍ التحقق…",
+    "download": "تنزيل",
+    "viewRelease": "عرض الإصدار",
+    "notes": "ملاحظات الإصدار",
+    "published": "نُشر {{date}}"
+  },
+  "commandPalette": {
+    "title": "إجراءات سريعة",
+    "placeholder": "ابحث في الصفحات والإجراءات…",
+    "empty": "لا توجد أوامر مطابقة",
+    "navigation": "الانتقال إلى",
+    "actions": "الإجراءات",
+    "newTransfer": "عملية جديدة",
+    "openSettings": "فتح الإعدادات",
+    "changeTheme": "تغيير المظهر",
+    "switchLanguage": "التبديل إلى {{language}}",
+    "checkUpdates": "التحقق من التحديثات",
+    "openGitHub": "فتح مستودع GitHub",
+    "navigateHint": "للتنقل",
+    "openHint": "للفتح",
+    "closeHint": "للإغلاق"
+  },
+  "dialog": {
+    "close": {
+      "title": "إغلاق Syncra؟",
+      "message": "ماذا تريد أن يحدث عند إغلاق النافذة؟",
+      "detail": "إذا أبقيت Syncra يعمل في الخلفية، ستستمر الجدولة.",
+      "background": "الإبقاء على التشغيل",
+      "quit": "إغلاق Syncra",
+      "cancel": "إلغاء"
+    }
+  },
+  "notifications": {
+    "background": {
+      "title": "Syncra ما زال يعمل",
+      "body": "ستستمر الجداول أثناء عمل Syncra في الخلفية. افتح Syncra من شريط النظام أو شغّله مرة أخرى لإظهار النافذة."
+    },
+    "transfer": {
+      "completed": {
+        "title": "اكتملت عملية النقل"
+      },
+      "failed": {
+        "title": "فشلت عملية النقل"
+      },
+      "canceled": {
+        "title": "أُلغيت عملية النقل"
+      },
+      "body_zero": "{{source}} ← {{destination}} · لا ملفات",
+      "body_one": "{{source}} ← {{destination}} · ملف واحد",
+      "body_two": "{{source}} ← {{destination}} · ملفان",
+      "body_few": "{{source}} ← {{destination}} · {{count}} ملفات",
+      "body_many": "{{source}} ← {{destination}} · {{count}} ملفًا",
+      "body_other": "{{source}} ← {{destination}} · {{count}} ملف"
+    },
+    "scheduled": {
+      "title": "مجدول: {{status}}"
+    },
+    "scheduleStartFailed": {
+      "title": "تعذّر بدء عملية نقل مجدولة",
+      "body": "{{label}}: {{message}}"
+    }
+  },
+  "tray": {
+    "open": "فتح Syncra",
+    "newTransfer": "عملية جديدة",
+    "quit": "إغلاق Syncra"
+  },
+  "menu": {
+    "file": "ملف",
+    "newTransfer": "عملية جديدة",
+    "settings": "الإعدادات",
+    "quit": "إنهاء",
+    "edit": "تعديل",
+    "undo": "تراجع",
+    "redo": "إعادة",
+    "cut": "قص",
+    "copy": "نسخ",
+    "paste": "لصق",
+    "selectAll": "تحديد الكل",
+    "view": "عرض",
+    "reload": "إعادة تحميل",
+    "toggleDevTools": "تبديل أدوات المطور",
+    "fullscreen": "تبديل ملء الشاشة",
+    "window": "نافذة",
+    "minimize": "تصغير",
+    "close": "إغلاق",
+    "help": "مساعدة",
+    "github": "مستودع GitHub",
+    "reportIssue": "الإبلاغ عن مشكلة"
+  },
+  "errors": {
+    "invalid_request": "لم يُقبل الطلب.",
+    "source_required": "اختر مصدرًا.",
+    "destination_required": "اختر وجهة.",
+    "source_not_absolute": "يجب أن يكون المصدر مسارًا مطلقًا أو بعيدًا.",
+    "destination_not_absolute": "يجب أن تكون الوجهة مسارًا مطلقًا أو بعيدًا.",
+    "source_too_long": "مسار المصدر طويل جدًا.",
+    "destination_too_long": "مسار الوجهة طويل جدًا.",
+    "same_path": "المصدر والوجهة متطابقان.",
+    "nested_path": "لا يمكن أن يكون المصدر والوجهة داخل بعضهما.",
+    "verify_unsupported": "التحقق متاح فقط مع وضع النسخ أو المطابقة، وسياسة الاستبدال، وإيقاف المعاينة.",
+    "invalid_bandwidth": "أدخل عددًا صحيحًا أكبر من صفر لحد السرعة.",
+    "invalid_ssh_command": "يحتوي أمر SSH على أحرف غير صالحة.",
+    "too_many_excludes": "عدد أنماط الاستبعاد كبير جدًا.",
+    "exclude_too_long": "أحد أنماط الاستبعاد طويل جدًا.",
+    "invalid_exclude_pattern": "يحتوي أحد أنماط الاستبعاد على فاصل أسطر غير صالح.",
+    "invalid_settings": "لم تُقبل هذه الإعدادات.",
+    "settings_save_failed": "تعذّر حفظ الإعدادات.",
+    "locale_unavailable": "ملف اللغة هذا غير متوفر.",
+    "rsync_unavailable": "لم يتم العثور على rsync. ثبّت rsync ثم حاول مرة أخرى.",
+    "rsync_unsupported": "إصدار rsync المثبت قديم جدًا. يحتاج Syncra إلى rsync 3.1 أو أحدث.",
+    "rsync_exit": "خرج rsync بخطأ.",
+    "verification_failed": "وجد التحقق اختلافات بين المصدر والوجهة.",
+    "spawn_failed": "تعذّر بدء عملية النقل.",
+    "pause_unsupported": "الإيقاف المؤقت غير متاح على هذه المنصة.",
+    "job_not_found": "لم تعد عملية النقل هذه موجودة.",
+    "job_not_pausable": "لا يمكن إيقاف عملية النقل هذه مؤقتًا الآن.",
+    "job_not_resumable": "لا يمكن استئناف عملية النقل هذه الآن.",
+    "job_not_finished": "لم تنتهِ عملية النقل هذه بعد.",
+    "label_too_long": "هذا الاسم طويل جدًا.",
+    "cron_required": "أدخل جدولة.",
+    "cron_invalid": "تعبير الكرون هذا غير صالح.",
+    "cron_too_long": "تعبير الكرون طويل جدًا.",
+    "schedule_label_required": "أعطِ الجدولة اسمًا.",
+    "schedule_label_too_long": "اسم الجدولة طويل جدًا.",
+    "schedule_not_found": "لم تعد هذه الجدولة موجودة.",
+    "schedules_save_failed": "تعذّر حفظ الجدولة.",
+    "preset_name_required": "أعطِ القالب اسمًا.",
+    "preset_limit": "وصلت إلى الحد الأقصى لعدد القوالب.",
+    "preset_not_found": "لم يعد هذا القالب موجودًا.",
+    "presets_save_failed": "تعذّر حفظ القوالب.",
+    "autostart_unsupported": "بدء التشغيل التلقائي غير متاح في هذا الإصدار.",
+    "history_clear_failed": "تعذّر مسح السجل.",
+    "export_failed": "تعذّر تصدير السجل.",
+    "invalid_url": "هذا الرابط غير مسموح.",
+    "open_external_failed": "تعذّر فتح الرابط.",
+    "open_folder_failed": "تعذّر فتح مجلد البيانات.",
+    "internal_error": "حدث خطأ ما. راجع السجل للحصول على التفاصيل."
+  },
+  "error": {
+    "title": "حدث خطأ ما",
+    "body": "واجهت الواجهة مشكلة غير متوقعة. أعد تحميل النافذة للمتابعة.",
+    "reload": "إعادة التحميل"
+  },
+  "toast": {
+    "actionFailed": "تعذّر إكمال الإجراء",
+    "startFailed": "تعذّر بدء عملية النقل",
+    "languageFailed": "تعذّر تغيير اللغة",
+    "settingsFailed": "تعذّر حفظ الإعدادات",
+    "loadFailed": "تعذّر تحميل البيانات"
+  },
+  "confirm": {
+    "mirror": {
+      "title": "وضع المطابقة قد يحذف ملفات",
+      "body": "سيجعل Syncra الوجهة {{destination}} تطابق المصدر {{source}} تمامًا. ستُحذف من الوجهة الملفات الموجودة فيها فقط."
+    },
+    "move": {
+      "title": "وضع النقل يزيل ملفات المصدر",
+      "body": "بعد اكتمال النسخ، سيزيل Syncra الملفات المنقولة من {{source}}."
+    },
+    "confirm": "ابدأ النقل",
+    "cancel": "إلغاء"
+  }
+}

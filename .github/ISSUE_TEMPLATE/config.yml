@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and discussions
+    url: https://github.com/balnaimi/Syncra/discussions
+    about: Ask usage questions or discuss ideas with the community.
+  - name: Security report
+    url: https://github.com/balnaimi/Syncra/security/advisories/new
+    about: Report vulnerabilities privately. Please do not open a public issue.
+  - name: Support guide
+    url: https://github.com/balnaimi/Syncra/blob/main/SUPPORT.md
+    about: Read the support guide before opening an issue.

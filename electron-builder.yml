@@ -1,0 +1,73 @@
+appId: com.balnaimi.syncra
+productName: Syncra
+copyright: Copyright © 2026 balnaimi
+directories:
+  buildResources: resources
+  output: release
+files:
+  - out/**/*
+  - package.json
+  - "!**/*.map"
+  - "!src/**"
+  - "!scripts/**"
+  - "!tests/**"
+  - "!site/**"
+  - "!docs/**"
+  - "!.github/**"
+  - "!.cache/**"
+  - "!coverage/**"
+  - "!test-results/**"
+  - "!playwright-report/**"
+  - "!release/**"
+asar: true
+extraResources:
+  - from: locales
+    to: locales
+    filter:
+      - "**/*"
+  - from: resources/icon.png
+    to: icon.png
+  - from: resources/rsync
+    to: rsync
+    filter:
+      - rsync
+      - COPYING
+  - from: resources/tray.png
+    to: tray.png
+  - from: resources/tray@2x.png
+    to: tray@2x.png
+  - from: LICENSE
+    to: LICENSE
+  - from: THIRD_PARTY_NOTICES.md
+    to: THIRD_PARTY_NOTICES.md
+  - from: PRIVACY.md
+    to: PRIVACY.md
+  - from: licenses
+    to: licenses
+    filter:
+      - "**/*"
+npmRebuild: false
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  category: Utility
+  maintainer: balnaimi <bghub@balnaimi.com>
+  vendor: balnaimi
+  synopsis: Fast, private file sync and transfer studio
+  description: >-
+    Syncra is a fast, private, offline-first file sync and transfer studio
+    powered by rsync. It supports copy, mirror, and move modes, live progress,
+    integrity verification, schedules, presets, history, SSH remotes, and an
+    English-first interface with an isolated Arabic translation.
+  icon: resources/icon.png
+  executableName: syncra
+  syncDesktopName: true
+appImage:
+  artifactName: syncra-${version}-${arch}.${ext}
+deb:
+  artifactName: syncra_${version}_${arch}.${ext}

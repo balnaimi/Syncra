@@ -1,0 +1,204 @@
+{
+  "meta": {
+    "title": "Syncra — Private file sync studio",
+    "description": "Syncra is a fast, private, offline-first file sync and transfer studio powered by rsync. Copy, mirror, verify, and schedule files on Linux — with English and Arabic interfaces."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "home": "Syncra home",
+    "features": "Features",
+    "screenshots": "Screenshots",
+    "download": "Download",
+    "faq": "FAQ",
+    "github": "GitHub",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "language": "Language",
+    "english": "English",
+    "arabic": "Arabic"
+  },
+  "hero": {
+    "eyebrow": "Open source · Linux · Powered by rsync",
+    "title": "File sync you can",
+    "titleAccent": "actually trust.",
+    "body": "Copy, mirror, move, verify, and schedule with rsync — from a fast desktop studio that keeps every file on your machine.",
+    "primaryCta": "Download for Linux",
+    "secondaryCta": "Browse the source",
+    "version": "Version {{version}}",
+    "license": "GPL-3.0-or-later",
+    "platform": "Linux x64",
+    "imageAlt": "Syncra transfer screen showing a source, a destination, and transfer options",
+    "badges": {
+      "private": "No telemetry",
+      "verify": "Checksum verification",
+      "rtl": "Full RTL support"
+    }
+  },
+  "stats": {
+    "modes": {
+      "value": "3",
+      "label": "Transfer modes"
+    },
+    "conflicts": {
+      "value": "4",
+      "label": "Conflict policies"
+    },
+    "telemetry": {
+      "value": "0",
+      "label": "Telemetry"
+    },
+    "languages": {
+      "value": "2",
+      "label": "Interface languages"
+    }
+  },
+  "features": {
+    "eyebrow": "Everything in one place",
+    "title": "A complete transfer workspace",
+    "body": "Move files with the confidence of rsync and the comfort of a modern desktop app.",
+    "items": {
+      "modes": {
+        "title": "Copy, mirror, or move",
+        "body": "Three clear transfer modes, with overwrite, skip, backup, and newer-only conflict rules."
+      },
+      "live": {
+        "title": "Full control while it runs",
+        "body": "A quiet queue with live progress, speed, ETA, pause, resume, cancel, and retry."
+      },
+      "verify": {
+        "title": "Proof after the copy",
+        "body": "Verify every destination file with checksums, or preview the whole plan with a dry run."
+      },
+      "schedules": {
+        "title": "Schedules and presets",
+        "body": "Save recurring transfers with cron schedules and reusable presets, then let them run."
+      },
+      "history": {
+        "title": "History you can export",
+        "body": "Every transfer is recorded locally with file counts, sizes, duration, and CSV export."
+      },
+      "remotes": {
+        "title": "Local or remote",
+        "body": "Use local folders, SSH hosts, rsync:// remotes, excludes, compression, bandwidth limits, and checksums."
+      },
+      "privacy": {
+        "title": "Private by design",
+        "body": "No accounts, no cloud, no telemetry. Transfers go straight from your machine to your destination."
+      },
+      "security": {
+        "title": "Modern Electron security",
+        "body": "Sandboxed renderer, context isolation, validated IPC, and a strict content security policy."
+      },
+      "bilingual": {
+        "title": "English and Arabic",
+        "body": "English by default, with an isolated Arabic translation and a complete right-to-left layout."
+      }
+    }
+  },
+  "engine": {
+    "eyebrow": "The engine",
+    "title": "Built on rsync {{version}}",
+    "body": "Release builds bundle a modern rsync binary, and Syncra can fall back to a compatible system install (3.1 or newer). That means proven transfer semantics, SSH and rsync:// remotes, and efficient network transfers under a focused interface.",
+    "badges": {
+      "bundled": "Bundled in releases",
+      "remotes": "SSH and rsync:// remotes",
+      "verify": "Checksum verification",
+      "source": "Source included with every release"
+    }
+  },
+  "showcase": {
+    "eyebrow": "Take a look",
+    "title": "Designed for focused work",
+    "body": "Light and dark themes, a command palette, and an interface that reads naturally in English and Arabic.",
+    "shotsLabel": "Choose a screenshot",
+    "shots": {
+      "transfer": "Transfer form",
+      "activity": "Live transfers",
+      "history": "Transfer history",
+      "schedules": "Scheduled transfers",
+      "settings": "Settings",
+      "rtl": "Arabic interface"
+    },
+    "captions": {
+      "transfer": "Set a source and destination, pick a mode, and start. Destructive actions ask for confirmation before anything is removed.",
+      "activity": "Follow progress, speed, and time remaining in real time, and pause, resume, or cancel without leaving the app.",
+      "history": "A searchable record of every transfer, with results, sizes, durations, and CSV export.",
+      "schedules": "Recurring transfers run on cron schedules, with a run-now action whenever you need it.",
+      "settings": "Control appearance, language, close behavior, notifications, startup, and the transfer engine.",
+      "rtl": "The Arabic interface is a first-class layout that flows from right to left."
+    },
+    "imageAlt": "{{label}} — Syncra"
+  },
+  "download": {
+    "eyebrow": "Get Syncra",
+    "title": "Download for Linux",
+    "body": "Syncra {{version}} is available as an AppImage and a Debian package for x64 desktops. The bundled rsync {{rsync}} engine is included, and no account or cloud service is required.",
+    "appimage": "Download AppImage",
+    "appimageHint": "Portable · make it executable and run",
+    "deb": "Download .deb",
+    "debHint": "Install with your package manager",
+    "all": "All releases",
+    "checksums": "SHA256 checksums",
+    "source": "Build from source",
+    "note": "Verify checksums before installing. Source code is available under GPL-3.0-or-later."
+  },
+  "changelog": {
+    "eyebrow": "Release notes",
+    "title": "What's new in {{version}}",
+    "body": "The first Syncra release is a ground-up rebuild: a focused transfer studio, a complete Arabic translation, and a hardened Electron shell.",
+    "highlights": {
+      "one": "Copy, mirror, and move modes with verification, dry runs, and conflict rules.",
+      "two": "Cron schedules, reusable presets, searchable history, and CSV export.",
+      "three": "English and Arabic interfaces, light and dark themes, and a hardened Electron shell."
+    },
+    "link": "Read the changelog",
+    "release": "View the release"
+  },
+  "faq": {
+    "eyebrow": "Questions",
+    "title": "Good to know",
+    "items": {
+      "files": {
+        "question": "Where do my files go?",
+        "answer": "Only where you send them. Syncra runs locally and has no telemetry. The only network request it makes on its own is an update check against GitHub Releases."
+      },
+      "rsync": {
+        "question": "Is rsync required?",
+        "answer": "No. Release builds include rsync 3.5.3, and Syncra can also use a compatible system installation (3.1 or newer)."
+      },
+      "platforms": {
+        "question": "Which platforms are supported?",
+        "answer": "Linux x64 is supported today with AppImage and Debian packages. More platforms are on the roadmap."
+      },
+      "license": {
+        "question": "How is Syncra licensed?",
+        "answer": "Syncra is free software under GPL-3.0-or-later. The source is public, and the matching rsync source is attached to every release."
+      },
+      "arabic": {
+        "question": "Does it work in Arabic?",
+        "answer": "Yes. English is the default, and the Arabic interface can be selected at any time with full right-to-left support. Translations live in isolated JSON files."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Private file sync studio",
+    "product": "Product",
+    "community": "Community",
+    "legal": "Legal",
+    "contact": "Contact",
+    "download": "Download",
+    "releases": "Releases",
+    "changelog": "Changelog",
+    "source": "Source code",
+    "issues": "Report an issue",
+    "contributing": "Contributing",
+    "security": "Security",
+    "license": "License",
+    "privacy": "Privacy",
+    "notices": "Third-party notices",
+    "email": "Email",
+    "built": "Built with rsync. Free software under {{license}}.",
+    "copyright": "Copyright {{year}} balnaimi.",
+    "version": "Version {{version}}"
+  }
+}

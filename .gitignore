@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+site/node_modules/
+
+# Build output
+out/
+release/
+dist/
+site/dist/
+coverage/
+test-results/
+playwright-report/
+
+# Local caches and secrets (never commit)
+.cache/
+.env
+.env.*
+!.env.example
+.forgejo-token
+.github-token
+*.token
+
+# Bundled rsync artifacts (built by scripts/build-rsync.sh)
+resources/rsync/rsync
+resources/rsync/lib/
+resources/rsync/*.tar.*
+resources/rsync/*.tar.gz
+resources/rsync/*.tar.xz
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp

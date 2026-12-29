@@ -1,0 +1,556 @@
+{
+  "app": {
+    "name": "Syncra",
+    "tagline": "Private file sync studio",
+    "description": "A fast, private, offline-first file sync and transfer studio powered by rsync."
+  },
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save",
+    "delete": "Delete",
+    "remove": "Remove",
+    "retry": "Try again",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "loading": "Loading",
+    "unknown": "Unknown",
+    "optional": "Optional"
+  },
+  "navigation": {
+    "workspace": "Workspace",
+    "automation": "Automation",
+    "system": "System",
+    "transfer": "New transfer",
+    "activity": "Transfers",
+    "history": "History",
+    "schedules": "Schedules",
+    "presets": "Presets",
+    "settings": "Settings"
+  },
+  "topbar": {
+    "quickActions": "Quick actions",
+    "quickActionsHint": "Search pages and actions",
+    "activeTransfers_one": "{{count}} active",
+    "activeTransfers_other": "{{count}} active",
+    "switchLanguage": "Switch language",
+    "switchTo": "Switch to {{language}}",
+    "themeLabel": "Theme: {{theme}}",
+    "changeTheme": "Change theme",
+    "language": "Language"
+  },
+  "languages": {
+    "english": "English",
+    "arabic": "Arabic"
+  },
+  "theme": {
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "sidebar": {
+    "version": "Version {{version}}",
+    "updateAvailable": "Version {{version}} available"
+  },
+  "status": {
+    "queued": "Queued",
+    "running": "Running",
+    "paused": "Paused",
+    "verifying": "Verifying",
+    "canceling": "Canceling",
+    "completed": "Completed",
+    "failed": "Failed",
+    "canceled": "Canceled"
+  },
+  "chips": {
+    "checksum": "Checksum",
+    "verify": "Verify",
+    "preview": "Preview",
+    "symlinks": "Symlinks",
+    "compress": "Compress",
+    "remote": "Remote",
+    "scheduled": "Scheduled",
+    "limit": "Limit {{value}} KB/s",
+    "excludes_one": "{{count}} exclude",
+    "excludes_other": "{{count}} excludes"
+  },
+  "progress": {
+    "speed": "Speed",
+    "remaining": "Remaining",
+    "files": "Files",
+    "size": "Size",
+    "currentFile": "Current file",
+    "verifying": "Verifying file integrity…",
+    "duration": "Duration"
+  },
+  "transfer": {
+    "eyebrow": "New transfer",
+    "title": "Move files with confidence",
+    "subtitle": "Choose a source and destination. Syncra handles the rest.",
+    "paths": "Paths",
+    "pathsHint": "Use absolute paths or ~ for your home folder. Remote paths use host:path.",
+    "source": "From",
+    "sourceHint": "A folder, file, or remote path",
+    "sourcePlaceholder": "/home/user/Documents or user@host:/srv/data",
+    "destination": "To",
+    "destinationHint": "A folder or remote path",
+    "destinationPlaceholder": "/mnt/backup or user@host:/srv/backup",
+    "browseFolder": "Browse folders",
+    "browseFile": "Browse files",
+    "remote": "Remote",
+    "swap": "Swap source and destination",
+    "drop": "Drop to use this path",
+    "settings": "Transfer settings",
+    "mode": "Mode",
+    "modeHint": "Choose how Syncra should treat the destination.",
+    "modes": {
+      "copy": "Copy",
+      "mirror": "Mirror",
+      "move": "Move"
+    },
+    "modeHints": {
+      "copy": "Copy files without deleting anything at the destination.",
+      "mirror": "Make the destination match the source exactly.",
+      "move": "Copy files, then remove them from the source."
+    },
+    "conflict": "If a file already exists",
+    "conflicts": {
+      "overwrite": "Overwrite",
+      "skip": "Skip existing",
+      "rename": "Back up old",
+      "update": "Keep newer"
+    },
+    "conflictHints": {
+      "overwrite": "Replace the destination file.",
+      "skip": "Keep the existing destination file.",
+      "rename": "Keep a backup of the old file.",
+      "update": "Replace only when the source file is newer."
+    },
+    "optionsTitle": "Options",
+    "optionsHint": "Fine-tune how files are compared and moved.",
+    "options": {
+      "checksum": "Compare checksums",
+      "verifyAfter": "Verify after transfer",
+      "dryRun": "Preview only",
+      "followSymlinks": "Follow symbolic links",
+      "compress": "Compress in transit"
+    },
+    "optionHints": {
+      "checksum": "Read file contents instead of relying on size and timestamps.",
+      "verifyAfter": "Re-check the destination with checksums and fail on differences.",
+      "dryRun": "Show what would happen without writing any files.",
+      "followSymlinks": "Copy the link target instead of the link itself.",
+      "compress": "Reduce network usage for remote transfers."
+    },
+    "verifyUnavailable": "Verification works with Copy or Mirror, the Overwrite policy, and Preview turned off.",
+    "advanced": "Advanced options",
+    "exclude": "Exclude patterns",
+    "excludeHint": "One pattern per line, for example .cache or *.tmp.",
+    "excludePlaceholder": ".cache\n*.tmp\nnode_modules",
+    "bandwidth": "Bandwidth limit",
+    "bandwidthHint": "In KB/s. Leave empty for no limit.",
+    "bandwidthPlaceholder": "Unlimited",
+    "bandwidthUnit": "KB/s",
+    "ssh": "Custom SSH command",
+    "sshHint": "Only used for remote paths. Leave empty for the default ssh.",
+    "sshPlaceholder": "ssh -p 2222",
+    "start": "Start transfer",
+    "schedule": "Schedule",
+    "savePreset": "Save preset",
+    "reset": "Reset",
+    "summary": {
+      "title": "Summary",
+      "ready": "Ready to start",
+      "incomplete": "Add a source and destination",
+      "engineUnavailable": "rsync is not available",
+      "destructive": "This mode can delete files."
+    },
+    "live": {
+      "title": "Live",
+      "empty": "Nothing running",
+      "emptyHint": "Start a transfer to see progress here.",
+      "viewAll": "View all transfers",
+      "queued_one": "{{count}} queued",
+      "queued_other": "{{count}} queued",
+      "nextSchedule": "Next scheduled"
+    },
+    "recent": {
+      "title": "Recent",
+      "empty": "No transfers yet",
+      "viewAll": "Open history"
+    },
+    "engine": {
+      "missingTitle": "rsync was not found",
+      "missingBody": "Install rsync with your package manager, then restart Syncra.",
+      "oldTitle": "rsync is too old",
+      "oldBody": "Syncra needs rsync 3.1 or newer. Detected: {{version}}.",
+      "refresh": "Check again"
+    },
+    "swapShort": "Swap"
+  },
+  "activity": {
+    "title": "Transfers",
+    "subtitle": "Active work and recent results from this session.",
+    "sections": {
+      "active": "In progress",
+      "queue": "Up next",
+      "finished": "Finished this session"
+    },
+    "emptyTitle": "No active transfers",
+    "emptyBody": "Start a new transfer and it will appear here.",
+    "emptyAction": "New transfer",
+    "pause": "Pause",
+    "resume": "Resume",
+    "cancel": "Cancel",
+    "removeFromQueue": "Remove from queue",
+    "runAgain": "Run again",
+    "details": "Details",
+    "hideDetails": "Hide details",
+    "errorDetails": "Technical details",
+    "unknownError": "No further details were reported.",
+    "queuePosition": "Position {{position}} in the queue",
+    "cancelTitle": "Cancel this transfer?",
+    "cancelBody": "Partial files that were already written will stay at the destination.",
+    "removeTitle": "Remove from the queue?",
+    "removeBody": "This transfer has not started yet.",
+    "dryRunFinished": "Preview finished. No files were written.",
+    "cancelConfirm": "Cancel transfer"
+  },
+  "history": {
+    "title": "History",
+    "subtitle": "Every completed, failed, or canceled transfer.",
+    "emptyTitle": "No history yet",
+    "emptyBody": "Completed transfers will appear here.",
+    "noResults": "No transfers match these filters.",
+    "searchPlaceholder": "Search labels or paths",
+    "filterAll": "All",
+    "clear": "Clear history",
+    "clearTitle": "Clear all history?",
+    "clearBody": "This removes every saved transfer record. Presets and schedules are not affected.",
+    "cleared": "History cleared",
+    "export": "Export CSV",
+    "exportTitle": "Export history",
+    "exportFailed": "Could not export history",
+    "exported": "History exported",
+    "columns": {
+      "started": "Started",
+      "transfer": "Transfer",
+      "mode": "Mode",
+      "status": "Status",
+      "files": "Files",
+      "size": "Size",
+      "duration": "Duration"
+    },
+    "csv": {
+      "startedAt": "Started at",
+      "finishedAt": "Finished at",
+      "status": "Status",
+      "label": "Label",
+      "source": "Source",
+      "destination": "Destination",
+      "mode": "Mode",
+      "files": "Files",
+      "bytes": "Bytes",
+      "durationMs": "Duration (ms)",
+      "scheduled": "Scheduled",
+      "dryRun": "Preview",
+      "errorCode": "Error code",
+      "errorDetail": "Error details"
+    },
+    "exportDialog": {
+      "title": "Export history",
+      "filter": "CSV files"
+    }
+  },
+  "schedules": {
+    "title": "Schedules",
+    "subtitle": "Run transfers automatically without opening the app.",
+    "new": "New schedule",
+    "emptyTitle": "No schedules yet",
+    "emptyBody": "Create a schedule to run a transfer automatically.",
+    "emptyAction": "Create a schedule",
+    "enabled": "Enabled",
+    "paused": "Paused",
+    "nextRun": "Next run",
+    "noNextRun": "Not scheduled",
+    "cron": "Cron",
+    "runNow": "Run now",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteTitle": "Delete this schedule?",
+    "deleteBody": "The schedule will stop running. Existing history is kept.",
+    "deleted": "Schedule deleted",
+    "created": "Schedule created",
+    "updated": "Schedule updated"
+  },
+  "scheduleDialog": {
+    "title": "Schedule transfer",
+    "editTitle": "Edit schedule",
+    "subtitle": "Choose when this transfer should run automatically.",
+    "name": "Name",
+    "namePlaceholder": "Nightly backup",
+    "nameRequired": "Give the schedule a name.",
+    "defaultName": "Scheduled transfer",
+    "cron": "Cron expression",
+    "cronHint": "Five fields: minute, hour, day, month, weekday. Example: 0 2 * * * runs every day at 02:00.",
+    "cronPlaceholder": "0 2 * * *",
+    "cronInvalid": "Enter a valid cron expression.",
+    "quick": {
+      "hourly": "Every hour",
+      "daily": "Every day at 02:00",
+      "weekly": "Every Sunday at 03:00",
+      "monthly": "First day of the month at 04:00"
+    },
+    "nextRuns": "Next runs",
+    "noNextRuns": "No upcoming runs",
+    "enabled": "Enabled immediately",
+    "transfer": "Transfer settings",
+    "save": "Save schedule",
+    "saveChanges": "Save changes"
+  },
+  "presets": {
+    "title": "Presets",
+    "subtitle": "Reusable transfer setups for the places you use often.",
+    "emptyTitle": "No presets yet",
+    "emptyBody": "Save a transfer from the composer to reuse it in one click.",
+    "emptyAction": "New transfer",
+    "load": "Load",
+    "runNow": "Run now",
+    "delete": "Delete",
+    "deleteTitle": "Delete this preset?",
+    "deleteBody": "The saved setup will be removed. Schedules that use it are not affected.",
+    "deleted": "Preset deleted",
+    "savedAt": "Saved {{time}}"
+  },
+  "presetDialog": {
+    "title": "Save preset",
+    "subtitle": "Give this transfer setup a name you will recognize.",
+    "name": "Preset name",
+    "placeholder": "Weekly archive",
+    "nameRequired": "Give the preset a name.",
+    "save": "Save preset",
+    "update": "Update preset",
+    "exists": "A preset with this name already exists. Saving will update it.",
+    "saved": "Preset saved",
+    "updated": "Preset updated"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Make Syncra work the way you do.",
+    "sections": {
+      "appearance": "Appearance",
+      "language": "Language",
+      "behavior": "Behavior",
+      "startup": "Startup",
+      "notifications": "Notifications",
+      "engine": "Transfer engine",
+      "updates": "Updates",
+      "about": "About"
+    },
+    "appearanceHint": "Choose how Syncra looks.",
+    "languageHint": "Applies immediately and is saved for next time.",
+    "closeBehavior": "When I close the window",
+    "closeBackground": "Keep running in the background",
+    "closeQuit": "Quit Syncra",
+    "closeAsk": "Ask every time",
+    "closeHint": "Running in the background keeps schedules active.",
+    "autoStart": "Start Syncra when I sign in",
+    "autoStartHint": "Syncra starts hidden and keeps scheduled transfers running.",
+    "autoStartUnsupported": "Auto-start is available in packaged Linux builds.",
+    "notifications": "Desktop notifications",
+    "notificationsHint": "Get notified when a transfer finishes in the background.",
+    "engineHint": "The engine used to compare and transfer files.",
+    "engineReady": "rsync {{version}} ready",
+    "engineMissing": "Not found",
+    "engineMissingHint": "Install rsync to enable transfers.",
+    "engineSource": "Source",
+    "engineSources": {
+      "env": "Custom path",
+      "bundled": "Bundled with Syncra",
+      "system": "System"
+    },
+    "engineRefresh": "Check again",
+    "updatesHint": "Syncra checks GitHub Releases for new versions.",
+    "aboutHint": "Syncra is free and open source.",
+    "version": "Version",
+    "license": "License",
+    "website": "Website",
+    "repository": "GitHub",
+    "contact": "Contact",
+    "dataFolder": "Open data folder",
+    "dataFolderOpened": "Opened the data folder",
+    "dataFolderFailed": "Could not open the data folder",
+    "quit": "Quit Syncra",
+    "quitTitle": "Quit Syncra?",
+    "quitBody": "Running transfers will be canceled and schedules will stop until you open the app again.",
+    "privacy": "Syncra runs entirely on this computer. It only connects to GitHub to check for updates.",
+    "builtWith": "Built with Electron and rsync"
+  },
+  "update": {
+    "available": "Update available",
+    "availableTitle": "Version {{version}} is available",
+    "current": "You are on version {{version}}",
+    "upToDate": "You are up to date",
+    "error": "Could not check for updates",
+    "check": "Check for updates",
+    "checking": "Checking…",
+    "download": "Download",
+    "viewRelease": "View release",
+    "notes": "Release notes",
+    "published": "Published {{date}}"
+  },
+  "commandPalette": {
+    "title": "Quick actions",
+    "placeholder": "Search pages and actions…",
+    "empty": "No matching commands",
+    "navigation": "Go to",
+    "actions": "Actions",
+    "newTransfer": "New transfer",
+    "openSettings": "Open settings",
+    "changeTheme": "Change theme",
+    "switchLanguage": "Switch to {{language}}",
+    "checkUpdates": "Check for updates",
+    "openGitHub": "Open GitHub repository",
+    "navigateHint": "navigate",
+    "openHint": "open",
+    "closeHint": "close"
+  },
+  "dialog": {
+    "close": {
+      "title": "Close Syncra?",
+      "message": "What should happen when the window closes?",
+      "detail": "If you keep Syncra running in the background, schedules will continue.",
+      "background": "Keep running",
+      "quit": "Quit Syncra",
+      "cancel": "Cancel"
+    }
+  },
+  "notifications": {
+    "background": {
+      "title": "Syncra is still running",
+      "body": "Schedules will continue while Syncra runs in the background. Open Syncra from the tray or launch it again to show the window."
+    },
+    "transfer": {
+      "completed": {
+        "title": "Transfer complete"
+      },
+      "failed": {
+        "title": "Transfer failed"
+      },
+      "canceled": {
+        "title": "Transfer canceled"
+      },
+      "body_one": "{{source}} → {{destination}} · {{count}} file",
+      "body_other": "{{source}} → {{destination}} · {{count}} files"
+    },
+    "scheduled": {
+      "title": "Scheduled: {{status}}"
+    },
+    "scheduleStartFailed": {
+      "title": "Scheduled transfer could not start",
+      "body": "{{label}}: {{message}}"
+    }
+  },
+  "tray": {
+    "open": "Open Syncra",
+    "newTransfer": "New transfer",
+    "quit": "Quit Syncra"
+  },
+  "menu": {
+    "file": "File",
+    "newTransfer": "New transfer",
+    "settings": "Settings",
+    "quit": "Quit",
+    "edit": "Edit",
+    "undo": "Undo",
+    "redo": "Redo",
+    "cut": "Cut",
+    "copy": "Copy",
+    "paste": "Paste",
+    "selectAll": "Select all",
+    "view": "View",
+    "reload": "Reload",
+    "toggleDevTools": "Toggle developer tools",
+    "fullscreen": "Toggle full screen",
+    "window": "Window",
+    "minimize": "Minimize",
+    "close": "Close",
+    "help": "Help",
+    "github": "GitHub repository",
+    "reportIssue": "Report an issue"
+  },
+  "errors": {
+    "invalid_request": "The request was not accepted.",
+    "source_required": "Choose a source.",
+    "destination_required": "Choose a destination.",
+    "source_not_absolute": "The source must be an absolute path or a remote path.",
+    "destination_not_absolute": "The destination must be an absolute path or a remote path.",
+    "source_too_long": "The source path is too long.",
+    "destination_too_long": "The destination path is too long.",
+    "same_path": "The source and destination are the same.",
+    "nested_path": "The source and destination cannot be inside each other.",
+    "verify_unsupported": "Verification is only available for Copy or Mirror with Overwrite and Preview off.",
+    "invalid_bandwidth": "Enter a whole number greater than zero for the bandwidth limit.",
+    "invalid_ssh_command": "The SSH command contains invalid characters.",
+    "too_many_excludes": "Too many exclude patterns.",
+    "exclude_too_long": "An exclude pattern is too long.",
+    "invalid_exclude_pattern": "An exclude pattern contains an invalid line break.",
+    "invalid_settings": "Those settings were not accepted.",
+    "settings_save_failed": "Could not save settings.",
+    "locale_unavailable": "That language file is not available.",
+    "rsync_unavailable": "rsync was not found. Install rsync and try again.",
+    "rsync_unsupported": "The installed rsync is too old. Syncra needs rsync 3.1 or newer.",
+    "rsync_exit": "rsync exited with an error.",
+    "verification_failed": "Verification found differences between the source and destination.",
+    "spawn_failed": "Could not start the transfer process.",
+    "pause_unsupported": "Pause is not available on this platform.",
+    "job_not_found": "That transfer no longer exists.",
+    "job_not_pausable": "That transfer cannot be paused right now.",
+    "job_not_resumable": "That transfer cannot be resumed right now.",
+    "job_not_finished": "That transfer has not finished yet.",
+    "label_too_long": "That name is too long.",
+    "cron_required": "Enter a schedule.",
+    "cron_invalid": "That cron expression is not valid.",
+    "cron_too_long": "The cron expression is too long.",
+    "schedule_label_required": "Give the schedule a name.",
+    "schedule_label_too_long": "That schedule name is too long.",
+    "schedule_not_found": "That schedule no longer exists.",
+    "schedules_save_failed": "Could not save schedules.",
+    "preset_name_required": "Give the preset a name.",
+    "preset_limit": "You have reached the maximum number of presets.",
+    "preset_not_found": "That preset no longer exists.",
+    "presets_save_failed": "Could not save presets.",
+    "autostart_unsupported": "Auto-start is not available in this build.",
+    "history_clear_failed": "Could not clear history.",
+    "export_failed": "Could not export history.",
+    "invalid_url": "That link is not allowed.",
+    "open_external_failed": "Could not open the link.",
+    "open_folder_failed": "Could not open the data folder.",
+    "internal_error": "Something went wrong. Check the log for details."
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "The interface hit an unexpected problem. Reload the window to continue.",
+    "reload": "Reload"
+  },
+  "toast": {
+    "actionFailed": "The action could not be completed",
+    "startFailed": "Could not start the transfer",
+    "languageFailed": "Could not change the language",
+    "settingsFailed": "Could not save the settings",
+    "loadFailed": "Could not load data"
+  },
+  "confirm": {
+    "mirror": {
+      "title": "Mirror mode can delete files",
+      "body": "Syncra will make {{destination}} match {{source}} exactly. Files that exist only in the destination will be removed from the destination."
+    },
+    "move": {
+      "title": "Move mode removes source files",
+      "body": "After a successful copy, Syncra will remove the transferred files from {{source}}."
+    },
+    "confirm": "Start transfer",
+    "cancel": "Cancel"
+  }
+}

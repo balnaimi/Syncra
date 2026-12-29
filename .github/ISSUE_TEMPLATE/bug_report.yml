@@ -1,0 +1,63 @@
+name: Bug report
+description: Report a reproducible problem with Syncra
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem. Please remove personal paths, hostnames, tokens, and other sensitive details from everything you paste here.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you start
+      options:
+        - label: I searched existing issues and discussions for this problem.
+          required: true
+        - label: This is not a security vulnerability. (I will report those privately.)
+          required: true
+  - type: input
+    id: version
+    attributes:
+      label: Syncra version
+      description: Shown in Settings under About.
+      placeholder: "2.0.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Linux distribution, desktop environment, and whether Syncra used the bundled or a system rsync.
+      placeholder: "Ubuntu 24.04, GNOME 46, bundled rsync"
+    validations:
+      required: true
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use example paths rather than real personal paths.
+      placeholder: |
+        1. Set the source to /home/user/source/
+        2. Set the destination to /home/user/destination/
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Sanitized log excerpts, screenshots, or error text. Do not include secrets.
+      render: shell
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Anything else that could help reproduce or understand the issue.
