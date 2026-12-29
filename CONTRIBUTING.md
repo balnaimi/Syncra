@@ -16,7 +16,7 @@ Syncra targets Linux and is built with Electron, React, TypeScript, and Vite.
 
 Requirements:
 
-- Node.js 22.12 or newer; CI and `.node-version` use Node 26.
+- Node.js 22.22.2+, 24.15+, or 26+ (the range supported by the Sigstore client); CI and `.node-version` use Node 26.
 - npm with access to the repository's lockfile.
 - `git`.
 - A working rsync 3.1 or newer for development and integration tests. Most distributions package it; on Debian/Ubuntu: `sudo apt-get install rsync`.
@@ -119,6 +119,6 @@ Please do not commit generated output, caches, release artifacts, or secrets. Bu
 
 ## Maintainer release process
 
-Releases follow [Semantic Versioning](https://semver.org/). A release is prepared from `main` by running the release script, which updates the version in the app and site manifests and lockfiles, moves the `Unreleased` changelog entries into a dated version section, commits the change, and creates an annotated `vX.Y.Z` tag. Pushing the tag starts the release workflow, which runs the checks, builds the Linux packages, generates `SHA256SUMS` with the bundled rsync source, and publishes the GitHub Release.
+Releases follow [Semantic Versioning](https://semver.org/). A release is prepared from `main` by running the release script, which updates the version in the app and site manifests and lockfiles, moves the `Unreleased` changelog entries into a dated version section, commits the change, and creates an annotated `vX.Y.Z` tag. Pushing the tag starts the release workflow, which runs the checks, builds the Linux packages, generates `SHA256SUMS` with the bundled rsync source, signs it with Sigstore keyless signing, and uploads all assets to a draft release. The draft is published only after every asset and the signature are attached. Published releases are immutable; if a correction is needed, publish a new patch version instead of moving or deleting the tag.
 
 Do not edit a published release's artifacts; publish a new patch version instead. See [ROADMAP.md](ROADMAP.md) for planned work.

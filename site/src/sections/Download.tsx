@@ -6,6 +6,7 @@ import {
   DEB_URL,
   RELEASES_URL,
   RSYNC_VERSION,
+  SIGNATURE_URL,
   SOURCE_URL,
 } from '../lib/constants'
 import { useSiteI18n } from '../lib/i18n'
@@ -63,6 +64,9 @@ export function Download() {
             </a>
             <a href={CHECKSUMS_URL} target="_blank" rel="noreferrer" className="link text-xs">
               {t('download.checksums')}
+            </a>
+            <a href={SIGNATURE_URL} target="_blank" rel="noreferrer" className="link text-xs">
+              {t('download.signature')}
             </a>
             <a href={SOURCE_URL} target="_blank" rel="noreferrer" className="link text-xs">
               {t('download.source')}

@@ -10,7 +10,7 @@ Syncra keeps its data in the Electron user-data directory. On Linux this is usua
 
 That directory contains:
 
-- **Settings** — language, theme, close behavior, notification preference, and update-check state.
+- **Settings** — language, theme, close behavior, notification preference, and whether automatic updates are enabled.
 - **Transfer history** — source and destination paths, transfer mode, status, file counts, byte counts, timings, optional labels, and error details for recent transfers.
 - **Presets and schedules** — saved transfer requests, names, cron expressions, and enabled state.
 - **Logs** — a local `syncra.log` file with startup information, warnings, and errors. Log messages can include file paths and rsync error output.
@@ -18,13 +18,18 @@ That directory contains:
 
 None of this data is transmitted automatically. You can clear transfer history from within the app, and you can delete the user-data directory to remove all stored information. Removing the application alone does not necessarily delete that directory.
 
+## Sigstore trust cache
+
+When Syncra verifies a signed update, its Sigstore client caches public trust metadata in the platform data directory, typically `~/.local/share/sigstore-js` on Linux. This cache contains public certificate and transparency-log metadata, not your files, usage data, or personal information. It can be removed at any time; it is recreated the next time a signature is verified.
+
 ## Network requests
 
 Syncra works offline. It makes network requests only for the following purposes:
 
 1. **Update checks.** At launch, and when you select **Check for updates**, the app requests the latest release metadata from `https://api.github.com/repos/balnaimi/Syncra/releases/latest`. The request includes the app version in its `User-Agent` header. The response is used only to show whether a newer version exists and to display release notes. The request does not include your files or usage data. GitHub handles the request under the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
-2. **Remote transfers you request.** If you configure an SSH or `rsync://` source or destination, file data and transfer metadata are sent to the remote host you specify, using the tools and credentials you configure. Syncra does not proxy or retain that traffic.
-3. **Links you open.** The app can open links to the project's GitHub repository, issues, license, and releases in your default browser. Your browser's privacy practices apply to those visits.
+2. **Automatic updates.** On a packaged Linux AppImage, when **Install updates automatically** is enabled and a newer release exists, the app downloads `SHA256SUMS`, `SHA256SUMS.sigstore.json`, and the AppImage asset from this repository's GitHub Releases. To verify the signature it retrieves Sigstore's public trusted-root metadata from `https://tuf-repo-cdn.sigstore.dev` and caches it as described above. You can turn automatic installation off under **Settings → Updates**; that stops the update downloads and signature checks, while release checks continue. Release downloads do not include your files or usage data. GitHub and Sigstore handle these requests under their own privacy policies.
+3. **Remote transfers you request.** If you configure an SSH or `rsync://` source or destination, file data and transfer metadata are sent to the remote host you specify, using the tools and credentials you configure. Syncra does not proxy or retain that traffic.
+4. **Links you open.** The app can open links to the project's GitHub repository, issues, license, and releases in your default browser. Your browser's privacy practices apply to those visits.
 
 There is no crash reporting, advertising, telemetry, session recording, or third-party analytics in the application.
 

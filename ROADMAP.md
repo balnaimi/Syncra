@@ -1,14 +1,14 @@
 # Roadmap
 
-Syncra 2.0.0 is the first release of the rebuilt desktop app. The following ideas are directions, not commitments or dates. Priorities will follow user feedback and security needs.
+Syncra 2.1.0 adds signed releases and verified automatic AppImage updates to the rebuilt desktop app. The following ideas are directions, not commitments or dates. Priorities will follow user feedback and security needs.
 
 ## Distribution and packaging
 
-- Code-signed AppImage and Debian builds, with a documented verification process.
+- Optional OS-level package signing, such as a signed apt repository or an AppImage signature, in addition to the Sigstore-signed checksum manifest.
 - Build-provenance attestations and reproducible release builds.
 - Windows and macOS packages, and arm64 Linux builds.
 - Flatpak, Snap, and RPM packages.
-- An in-app update flow with signature verification, release-channel selection, and rollback.
+- Release channels and rollback for automatic updates, plus verification of Debian packages and other formats.
 
 ## Transfer engine
 

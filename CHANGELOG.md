@@ -6,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- The standard GNU GPLv3 `LICENSE` text and a `NOTICE` file that records the copyright and the GPL-3.0-or-later choice.
+- Sigstore keyless signing of release checksums through the GitHub Actions OIDC identity. Every release now includes `SHA256SUMS.sigstore.json` alongside `SHA256SUMS`.
+- Verified automatic AppImage updates. A packaged AppImage downloads a newer release only after verifying its Sigstore bundle and SHA-256 digest, then replaces itself atomically and prompts for a restart.
+- An **Install updates automatically** setting, a manual **Install update** action, and visible installing, installed, and failure states in Settings.
+- Tests for the Sigstore verifier, signer identity and tag policy, checksum parsing, update installation, permission preservation, and tamper rejection.
+
+### Changed
+
+- Update checks retain the release tag and report whether the current build can install updates.
+- The release workflow publishes through a draft release and makes it public only after assets are assembled and signed; releases are immutable once published.
+- Update and security documentation covers signed releases, manual verification with `cosign`, and the automatic update flow.
+- The landing page highlights Sigstore-signed releases and verified automatic updates in both languages.
+- GitHub now detects the repository license as GPL-3.0 while the project metadata continues to declare GPL-3.0-or-later.
+
+### Security
+
+- Automatic updates accept assets only from this repository's GitHub Releases, verify the Sigstore bundle against the expected release workflow identity and tag, require a checksum for the exact architecture, and reject tampered downloads before replacing the AppImage.
+- Update downloads are written to a temporary file in the AppImage directory, verified, and then atomically renamed with the existing executable permissions preserved.
+- Added the `sigstore` 5.0.3 client (Apache-2.0) and its transitive dependencies; `npm audit` still reports zero known vulnerabilities.
+
 ## [2.0.0] - 2026-12-29
 
 ### Added

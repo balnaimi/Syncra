@@ -14,6 +14,7 @@ export const RELEASE_URL = `${REPOSITORY_URL}/releases/tag/v${APP_VERSION}`
 export const APPIMAGE_URL = `${REPOSITORY_URL}/releases/download/v${APP_VERSION}/syncra-${APP_VERSION}-x86_64.AppImage`
 export const DEB_URL = `${REPOSITORY_URL}/releases/download/v${APP_VERSION}/syncra_${APP_VERSION}_amd64.deb`
 export const CHECKSUMS_URL = `${REPOSITORY_URL}/releases/download/v${APP_VERSION}/SHA256SUMS`
+export const SIGNATURE_URL = `${REPOSITORY_URL}/releases/download/v${APP_VERSION}/SHA256SUMS.sigstore.json`
 export const SOURCE_URL = `${REPOSITORY_URL}/tree/v${APP_VERSION}`
 export const CHANGELOG_URL = `${REPOSITORY_URL}/blob/main/CHANGELOG.md`
 export const LICENSE_URL = `${REPOSITORY_URL}/blob/main/LICENSE`

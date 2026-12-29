@@ -10,7 +10,7 @@
 
 Syncra is an offline-first desktop studio for copying, mirroring, and moving files with rsync. It puts the engine behind a focused Electron interface with live progress, conflict policies, verification, schedules, presets, and history. English is the default interface language; Arabic can be selected at any time from an isolated translation file, with a complete right-to-left layout.
 
-Version 2.0.0 is the first release of the rebuilt app. It is built with Electron 45, React 19, TypeScript 7, Vite 8, Tailwind CSS 4, and rsync 3.5.3.
+Version 2.1.0 adds Sigstore-signed release checksums and verified automatic AppImage updates to the rebuilt app. It is built with Electron 45, React 19, TypeScript 7, Vite 8, Tailwind CSS 4, and rsync 3.5.3.
 
 <p align="center">
   <img src="docs/screenshots/transfer-light.png" alt="Syncra transfer screen in the light theme" width="900" />
@@ -26,6 +26,7 @@ Version 2.0.0 is the first release of the rebuilt app. It is built with Electron
 - **Local history** — searchable results with file counts, sizes, and durations, plus CSV export.
 - **Local and remote paths** — local folders, SSH hosts, and `rsync://` remotes, with excludes, compression, bandwidth limits, and a custom SSH command.
 - **Private by design** — no accounts, cloud storage, telemetry, or analytics.
+- **Signed releases and updates** — release checksums are signed with Sigstore; the AppImage verifies that signature and the download checksum before replacing itself, and automatic installation can be turned off.
 - **English and Arabic** — English is the default; the Arabic interface is a separate JSON catalog with full RTL support.
 - **Secure Electron defaults** — sandboxed renderer, context isolation, a typed preload bridge, zod-validated IPC, a strict CSP, and restricted navigation and permissions.
 
@@ -45,7 +46,20 @@ chmod +x syncra-<version>-x86_64.AppImage
 sudo apt install ./syncra_<version>_amd64.deb
 ```
 
-Every release includes a `SHA256SUMS` file and the matching rsync source archive. Verify the checksums before installing. Packages are currently unsigned; code signing is on the [roadmap](ROADMAP.md).
+Every release includes a `SHA256SUMS` file, its Sigstore bundle `SHA256SUMS.sigstore.json`, and the matching rsync source archive. The checksum file is signed with Sigstore keyless signing by the release workflow, and packaged AppImages verify the same signature and checksums before installing an automatic update. Verify the signed manifest before installing a download manually:
+
+```bash
+TAG=v2.1.0
+cosign verify-blob --bundle SHA256SUMS.sigstore.json \
+  --certificate-identity "https://github.com/balnaimi/Syncra/.github/workflows/release.yml@refs/tags/${TAG}" \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  SHA256SUMS
+sha256sum --check SHA256SUMS
+```
+
+Replace `TAG` with the release being verified. The signer identity is tied to the release workflow and its tag, so a signature from another tag or workflow is rejected. See [SECURITY.md](SECURITY.md) for the verification model.
+
+Packaged AppImages check GitHub Releases at launch. When **Install updates automatically** is enabled (the default), Syncra downloads a newer release, verifies the Sigstore signature on `SHA256SUMS` and the AppImage's SHA-256 digest, replaces the AppImage atomically, and shows a restart prompt. The AppImage must be writable in its current location. You can disable automatic installation under **Settings → Updates**; Debian packages and platforms without AppImage support are updated through the package manager or a manual download.
 
 Release builds bundle rsync 3.5.3, so a separate installation is not required. If the bundled engine cannot run, Syncra can use a compatible system rsync (3.1 or newer). The app needs a Linux desktop environment and the platform libraries required by Electron.
 
@@ -71,7 +85,7 @@ Transfer requests are validated on both sides. Options map to rsync arguments, s
 
 ### Requirements
 
-- Node.js 22.12 or newer — CI uses Node 26, and `.node-version` pins the major version.
+- Node.js 22.22.2+, 24.15+, or 26+ — the range supported by the Sigstore client. CI uses Node 26, and `.node-version` pins the major version.
 - npm.
 - git.
 - rsync 3.1 or newer for development and integration tests.
@@ -159,7 +173,7 @@ resources/    App icon, tray images, and the optional bundled rsync
 
 ## Security and privacy
 
-Syncra is a local application. It has no account system and sends no telemetry. On launch it checks GitHub Releases for a newer version, and it displays the result in Settings; transfer data goes only to the destinations you choose.
+Syncra is a local application. It has no account system and sends no telemetry. On launch it checks GitHub Releases for a newer version, and it displays the result in Settings. When automatic updates are enabled for a packaged AppImage, it also downloads and verifies a newer release through GitHub and Sigstore's public trust infrastructure. Transfer data goes only to the destinations you choose.
 
 The Electron window runs with `contextIsolation`, sandboxing, Node.js integration disabled, a strict content security policy, and a permission handler that denies everything except the clipboard write used by the UI. IPC payloads are validated, external links are restricted to `http` and `https`, and navigation is blocked. See [SECURITY.md](SECURITY.md) for the security policy and [PRIVACY.md](PRIVACY.md) for the privacy details.
 
@@ -173,9 +187,9 @@ The test suite verifies translation key parity, placeholder consistency, and tha
 
 ## Releases and versioning
 
-Syncra follows [Semantic Versioning](https://semver.org/). Every release has a GitHub Release, a changelog entry, Linux packages, a checksum file, and the matching rsync source archive. The full history is in [CHANGELOG.md](CHANGELOG.md).
+Syncra follows [Semantic Versioning](https://semver.org/). Every release has a GitHub Release, a changelog entry, Linux packages, a signed checksum file, and the matching rsync source archive. The full history is in [CHANGELOG.md](CHANGELOG.md).
 
-Pushing a `vMAJOR.MINOR.PATCH` tag starts the release workflow. The workflow validates that the tag matches `package.json`, runs the checks, builds the packages, and publishes the release. Maintainers prepare releases with:
+Pushing a `vMAJOR.MINOR.PATCH` tag starts the release workflow. The workflow validates that the tag matches `package.json`, runs the checks, builds the packages, signs `SHA256SUMS` with Sigstore keyless signing, and uploads every asset to a draft release before making it public. Published releases are immutable; corrections ship in a new patch release. Maintainers prepare releases with:
 
 ```bash
 npm run release -- patch
@@ -198,6 +212,6 @@ The bundled rsync is also licensed under GPL-3.0-or-later. Its source is attache
 
 ## Credits
 
-Syncra is built on [rsync](https://rsync.samba.org/), [Electron](https://www.electronjs.org/), [React](https://react.dev/), [Tailwind CSS](https://tailwindcss.com/), [lucide](https://lucide.dev/), and [Radix UI](https://www.radix-ui.com/). Typefaces are Geist and Noto Sans Arabic, distributed under the SIL Open Font License.
+Syncra is built on [rsync](https://rsync.samba.org/), [Electron](https://www.electronjs.org/), [React](https://react.dev/), [Tailwind CSS](https://tailwindcss.com/), [lucide](https://lucide.dev/), [Radix UI](https://www.radix-ui.com/), and [Sigstore](https://www.sigstore.dev/). Typefaces are Geist and Noto Sans Arabic, distributed under the SIL Open Font License.
 
 Questions, bug reports, and release announcements: [bghub@balnaimi.com](mailto:bghub@balnaimi.com) · [Website](https://balnaimi.github.io/Syncra/) · [Releases](https://github.com/balnaimi/Syncra/releases)

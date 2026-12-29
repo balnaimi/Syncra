@@ -30,7 +30,7 @@
     "imageAlt": "Syncra transfer screen showing a source, a destination, and transfer options",
     "badges": {
       "private": "No telemetry",
-      "verify": "Checksum verification",
+      "verify": "Signed releases",
       "rtl": "Full RTL support"
     }
   },
@@ -87,7 +87,7 @@
       },
       "security": {
         "title": "Modern Electron security",
-        "body": "Sandboxed renderer, context isolation, validated IPC, and a strict content security policy."
+        "body": "Sandboxed renderer, context isolation, validated IPC, a strict content security policy, and Sigstore-signed releases."
       },
       "bilingual": {
         "title": "English and Arabic",
@@ -140,15 +140,16 @@
     "all": "All releases",
     "checksums": "SHA256 checksums",
     "source": "Build from source",
-    "note": "Verify checksums before installing. Source code is available under GPL-3.0-or-later."
+    "note": "Release checksums are signed with Sigstore; the AppImage verifies the signature and checksum before an automatic update. Verify the signed checksums before installing. Source code is available under GPL-3.0-or-later.",
+    "signature": "Sigstore signature"
   },
   "changelog": {
     "eyebrow": "Release notes",
     "title": "What's new in {{version}}",
-    "body": "The first Syncra release is a ground-up rebuild: a focused transfer studio, a complete Arabic translation, and a hardened Electron shell.",
+    "body": "Syncra 2.1.0 adds Sigstore-signed releases and verified automatic AppImage updates on top of the rebuilt transfer studio.",
     "highlights": {
-      "one": "Copy, mirror, and move modes with verification, dry runs, and conflict rules.",
-      "two": "Cron schedules, reusable presets, searchable history, and CSV export.",
+      "one": "Release checksums are signed with Sigstore keyless signing and can be checked with cosign.",
+      "two": "Packaged AppImages install newer releases automatically after verifying the signature and checksum.",
       "three": "English and Arabic interfaces, light and dark themes, and a hardened Electron shell."
     },
     "link": "Read the changelog",
@@ -160,7 +161,7 @@
     "items": {
       "files": {
         "question": "Where do my files go?",
-        "answer": "Only where you send them. Syncra runs locally and has no telemetry. The only network request it makes on its own is an update check against GitHub Releases."
+        "answer": "Only where you send them. Syncra runs locally and has no telemetry. When automatic updates are enabled it contacts GitHub Releases to download and verify updates and Sigstore for the trust material; those requests never include your files or usage data."
       },
       "rsync": {
         "question": "Is rsync required?",
@@ -177,6 +178,10 @@
       "arabic": {
         "question": "Does it work in Arabic?",
         "answer": "Yes. English is the default, and the Arabic interface can be selected at any time with full right-to-left support. Translations live in isolated JSON files."
+      },
+      "updates": {
+        "question": "How do updates work?",
+        "answer": "Syncra checks GitHub Releases at launch. Packaged AppImages then download a newer release, verify the Sigstore signature on SHA256SUMS and the AppImage checksum, and replace the file atomically. You can turn this off under Settings → Updates; Debian packages and other formats are updated through your package manager or a new download."
       }
     }
   },
