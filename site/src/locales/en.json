@@ -34,8 +34,8 @@
       "rtl": "Full RTL support"
     },
     "intended": {
-      "title": "For personal use and learning",
-      "body": "Syncra is a personal project. It remains free software under GPL-3.0-or-later."
+      "title": "A personal project, shared openly",
+      "body": "Syncra is my own file-transfer tool, built for my needs and as a way to learn software development. I shared it in case someone else wants something similar or wants to learn from it. It is shaped by my own needs rather than everyone else's, so it may not cover every workflow; use it, learn from it, or adapt it as you like. Syncra is free software under GPL-3.0-or-later."
     }
   },
   "stats": {
