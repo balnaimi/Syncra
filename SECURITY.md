@@ -6,7 +6,7 @@ Syncra handles file paths, local files, and optionally remote hosts. Reports inv
 
 | Version          | Supported |
 | ---------------- | --------- |
-| 2.1.x            | Yes       |
+| 2.2.x            | Yes       |
 | Earlier versions | No        |
 
 Security fixes will be released for the current minor version.

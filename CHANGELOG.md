@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- A Simple interface, enabled by default, that narrows the transfer screen to Copy and Sync with safe default options.
+- An Advanced mode that keeps every transfer option, automation page, and history view, selected from a persistent switch at the top of the sidebar.
+- A bilingual in-app user guide covering quick start, modes, existing files, verification, remote folders, schedules, presets, history, troubleshooting, and updates.
+- A **Help → User guide** menu item and a command-palette action for switching between Simple and Advanced modes.
+
+### Changed
+
+- Sidebar navigation, the command palette, and view handling now follow the selected interface mode; advanced-only pages return to the transfer screen when Simple mode is selected.
+- Simple-mode requests always run with default options and leave the advanced draft untouched.
+- The collapsible **Advanced options** group inside the advanced transfer form is now **More options**, and the destructive sync confirmation uses wording that fits both modes.
+- The landing page describes the two interface modes and the built-in guide.
+
 ## [2.1.0] - 2026-12-29
 
 ### Added

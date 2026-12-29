@@ -10,7 +10,7 @@ Syncra keeps its data in the Electron user-data directory. On Linux this is usua
 
 That directory contains:
 
-- **Settings** — language, theme, close behavior, notification preference, and whether automatic updates are enabled.
+- **Settings** — language, theme, interface mode, close behavior, notification preference, and whether automatic updates are enabled.
 - **Transfer history** — source and destination paths, transfer mode, status, file counts, byte counts, timings, optional labels, and error details for recent transfers.
 - **Presets and schedules** — saved transfer requests, names, cron expressions, and enabled state.
 - **Logs** — a local `syncra.log` file with startup information, warnings, and errors. Log messages can include file paths and rsync error output.

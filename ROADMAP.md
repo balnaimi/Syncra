@@ -1,6 +1,6 @@
 # Roadmap
 
-Syncra 2.1.0 adds signed releases and verified automatic AppImage updates to the rebuilt desktop app. The following ideas are directions, not commitments or dates. Priorities will follow user feedback and security needs.
+Syncra 2.2.0 adds Simple and Advanced interface modes and a bilingual in-app user guide to the rebuilt desktop app. The following ideas are directions, not commitments or dates. Priorities will follow user feedback and security needs.
 
 ## Distribution and packaging
 
@@ -24,6 +24,7 @@ Syncra 2.1.0 adds signed releases and verified automatic AppImage updates to the
 ## Interface and workflow
 
 - Import and export of settings, presets, and schedules.
+- Context-sensitive links from individual options into the relevant user-guide sections.
 - A watch mode that starts transfers when source files change.
 - Per-file progress lists, transfer summaries, and copyable error details.
 - History search by label, mode, status, and date, plus retention controls.

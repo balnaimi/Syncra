@@ -59,7 +59,7 @@
     "items": {
       "modes": {
         "title": "Copy, mirror, or move",
-        "body": "Three clear transfer modes, with overwrite, skip, backup, and newer-only conflict rules."
+        "body": "Copy, mirror, or move with clear conflict rules. Start in Simple mode for Copy and Sync, or switch to Advanced for every option."
       },
       "live": {
         "title": "Full control while it runs",
@@ -91,7 +91,7 @@
       },
       "bilingual": {
         "title": "English and Arabic",
-        "body": "English by default, with an isolated Arabic translation and a complete right-to-left layout."
+        "body": "English by default, with an isolated Arabic translation, a complete right-to-left layout, and a bilingual in-app user guide."
       }
     }
   },
@@ -120,7 +120,7 @@
       "rtl": "Arabic interface"
     },
     "captions": {
-      "transfer": "Set a source and destination, pick a mode, and start. Destructive actions ask for confirmation before anything is removed.",
+      "transfer": "Simple mode keeps this screen to Copy and Sync; Advanced mode exposes every option. Destructive actions ask for confirmation before anything is removed.",
       "activity": "Follow progress, speed, and time remaining in real time, and pause, resume, or cancel without leaving the app.",
       "history": "A searchable record of every transfer, with results, sizes, durations, and CSV export.",
       "schedules": "Recurring transfers run on cron schedules, with a run-now action whenever you need it.",
@@ -146,11 +146,11 @@
   "changelog": {
     "eyebrow": "Release notes",
     "title": "What's new in {{version}}",
-    "body": "Syncra 2.1.0 adds Sigstore-signed releases and verified automatic AppImage updates on top of the rebuilt transfer studio.",
+    "body": "Syncra 2.2.0 adds a Simple interface for everyday copies and syncs, the full Advanced workspace when you need it, and an in-app user guide.",
     "highlights": {
-      "one": "Release checksums are signed with Sigstore keyless signing and can be checked with cosign.",
-      "two": "Packaged AppImages install newer releases automatically after verifying the signature and checksum.",
-      "three": "English and Arabic interfaces, light and dark themes, and a hardened Electron shell."
+      "one": "Simple mode opens with just Copy and Sync, with sensible defaults.",
+      "two": "Advanced mode keeps every option: Move, verification, exclusions, bandwidth limits, SSH, schedules, presets, and history.",
+      "three": "A bilingual user guide and a remembered Simple/Advanced choice."
     },
     "link": "Read the changelog",
     "release": "View the release"
@@ -182,6 +182,10 @@
       "updates": {
         "question": "How do updates work?",
         "answer": "Syncra checks GitHub Releases at launch. Packaged AppImages then download a newer release, verify the Sigstore signature on SHA256SUMS and the AppImage checksum, and replace the file atomically. You can turn this off under Settings → Updates; Debian packages and other formats are updated through your package manager or a new download."
+      },
+      "modes": {
+        "question": "Is there a simple mode?",
+        "answer": "Yes. Syncra opens in Simple mode with just Copy and Sync, so a basic transfer takes only a source, a destination, and one click. Switch to Advanced at any time for Move, conflict rules, verification, remote options, schedules, presets, and history. The built-in user guide explains each option."
       }
     }
   },

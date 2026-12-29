@@ -2,7 +2,7 @@ import { ChevronDown } from 'lucide-react'
 import { SectionHeading } from '../components/SectionHeading'
 import { useSiteI18n } from '../lib/i18n'
 
-const FAQ_KEYS = ['files', 'updates', 'rsync', 'platforms', 'license', 'arabic'] as const
+const FAQ_KEYS = ['files', 'updates', 'modes', 'rsync', 'platforms', 'license', 'arabic'] as const
 
 export function Faq() {
   const { t } = useSiteI18n()

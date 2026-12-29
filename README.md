@@ -10,14 +10,18 @@
 
 Syncra is an offline-first desktop studio for copying, mirroring, and moving files with rsync. It puts the engine behind a focused Electron interface with live progress, conflict policies, verification, schedules, presets, and history. English is the default interface language; Arabic can be selected at any time from an isolated translation file, with a complete right-to-left layout.
 
-Version 2.1.0 adds Sigstore-signed release checksums and verified automatic AppImage updates to the rebuilt app. It is built with Electron 45, React 19, TypeScript 7, Vite 8, Tailwind CSS 4, and rsync 3.5.3.
+Version 2.2.0 adds Simple and Advanced interface modes and a bilingual in-app user guide. Syncra opens in Simple mode, with Copy and Sync as the primary actions, and switches to the full set of options at any time. It is built with Electron 45, React 19, TypeScript 7, Vite 8, Tailwind CSS 4, and rsync 3.5.3.
 
 <p align="center">
   <img src="docs/screenshots/transfer-light.png" alt="Syncra transfer screen in the light theme" width="900" />
 </p>
 
+<p align="center"><sub>Advanced mode is shown. Syncra opens in Simple mode; switch at the top of the sidebar.</sub></p>
+
 ## Features
 
+- **Simple and Advanced modes** — Simple mode keeps the transfer screen to Copy and Sync. Switch from the top of the sidebar at any time; Advanced adds Move, conflict rules, verification, exclusions, bandwidth limits, custom SSH commands, schedules, presets, and history. Syncra remembers the choice.
+- **Built-in user guide** — a bilingual guide inside the app explains the workflow, modes, verification, remote transfers, automation, troubleshooting, and updates.
 - **Three transfer modes** — copy, mirror, and move.
 - **Conflict policies** — overwrite, skip existing files, keep a backup of replaced files, or keep only newer files.
 - **Live control** — a queue with progress, speed, ETA, current file, pause, resume, cancel, and retry.
@@ -49,7 +53,7 @@ sudo apt install ./syncra_<version>_amd64.deb
 Every release includes a `SHA256SUMS` file, its Sigstore bundle `SHA256SUMS.sigstore.json`, and the matching rsync source archive. The checksum file is signed with Sigstore keyless signing by the release workflow, and packaged AppImages verify the same signature and checksums before installing an automatic update. Verify the signed manifest before installing a download manually:
 
 ```bash
-TAG=v2.1.0
+TAG=v2.2.0
 cosign verify-blob --bundle SHA256SUMS.sigstore.json \
   --certificate-identity "https://github.com/balnaimi/Syncra/.github/workflows/release.yml@refs/tags/${TAG}" \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \

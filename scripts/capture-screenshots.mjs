@@ -313,7 +313,7 @@ async function fillPaths(page, source, destination) {
 
 async function captureSeededScreens() {
   const profile = join(work, 'profile-ui')
-  seedProfile(profile, { theme: 'light' }, seededData())
+  seedProfile(profile, { theme: 'light', uiMode: 'advanced' }, seededData())
   const { app, page } = await launch(profile)
 
   try {
@@ -365,7 +365,7 @@ async function captureSeededScreens() {
 
 async function captureActivity() {
   const profile = join(work, 'profile-live')
-  seedProfile(profile, { theme: 'light' }, {})
+  seedProfile(profile, { theme: 'light', uiMode: 'advanced' }, {})
   const designSource = join(demoLive, 'Design')
   const designDest = join(demoLive, 'Design-backup')
   const moviesSource = join(demoLive, 'Movies')
@@ -388,7 +388,7 @@ async function captureActivity() {
 
     await nav(page, 'New transfer').click()
     await fillPaths(page, `${moviesSource}/`, moviesDest)
-    await page.getByRole('button', { name: 'Advanced options' }).click()
+    await page.getByRole('button', { name: 'More options' }).click()
     await page.getByLabel('Bandwidth limit').fill('2048')
     await waitForStart(page)
     await page.getByRole('button', { name: 'Start transfer' }).click()
