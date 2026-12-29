@@ -28,6 +28,26 @@ describe('rsync output parser', () => {
     expect(parsed?.speedBytesPerSec).toBe(0)
   })
 
+  it('parses legacy progress lines without a byte suffix and with lowercase units', () => {
+    const initial = parseProgressLine('         32,768   1%    0.00kB/s    0:00:00  ')
+    expect(initial).toMatchObject({
+      percent: 1,
+      bytesTransferred: 32_768,
+      speedBytesPerSec: 0,
+      etaSeconds: 0,
+    })
+
+    const inProgress = parseProgressLine(
+      '      2,326,528  77%    2.00MB/s    0:00:01 (xfr#1, to-chk=0/2)',
+    )
+    expect(inProgress).toMatchObject({
+      percent: 77,
+      bytesTransferred: 2_326_528,
+      etaSeconds: 1,
+    })
+    expect(inProgress?.speedBytesPerSec).toBeCloseTo(2 * 1024 ** 2, 0)
+  })
+
   it('does not treat an itemized line as progress', () => {
     expect(parseProgressLine('>f+++++++++|a.bin')).toBeNull()
   })

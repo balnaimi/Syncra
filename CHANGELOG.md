@@ -32,6 +32,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - Canceling a job after it had been paused now terminates the rsync process reliably.
+- Live progress now works with older system rsync releases (such as 3.2.x) that omit the byte suffix and use lowercase speed units.
 - Rapid updates to the source and destination fields no longer drop one of the values.
 - The History search field no longer places text under the search icon.
 - The renderer stays responsive while transfers run in the background.

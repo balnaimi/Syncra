@@ -35,8 +35,11 @@ const SIZE_UNITS: Record<string, number> = {
   P: 1024 ** 5,
 }
 
+// rsync 3.5 appends a "B" byte suffix and uses uppercase speed units, while
+// older rsync releases (for example 3.2.x on Ubuntu 22.04) print lines such as
+// "         32,768   1%    0.00kB/s    0:00:00". Accept both forms.
 const PROGRESS_PATTERN =
-  /^\s*([\d.,]+)\s*([KMGTP]?)B\s+(\d{1,3})%\s+([\d.,]+)\s*([KMGTP]?)B\/s\s+(\d+:\d{2}(?::\d{2})?)/
+  /^\s*([\d.,]+)\s*([KMGTP]?)(?:B)?\s+(\d{1,3})%\s+([\d.,]+)\s*([KMGTP]?)B\/s\s+(\d+:\d{2}(?::\d{2})?)/i
 
 export function parseByteValue(value: string, unit = ''): number {
   const normalized = value.replace(/,/g, '')
