@@ -11,6 +11,11 @@ coverage/
 test-results/
 playwright-report/
 
+# Electron single-instance files created by local launches
+SingletonLock
+SingletonCookie
+SingletonSocket
+
 # Local caches and secrets (never commit)
 .cache/
 .env
