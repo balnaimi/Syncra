@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-29
+
 ### Added
 
 - The standard GNU GPLv3 `LICENSE` text and a `NOTICE` file that records the copyright and the GPL-3.0-or-later choice.
@@ -76,5 +78,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added the README, GPL-3.0-or-later license, privacy policy, security policy, third-party notices, contributing guide, code of conduct, roadmap, support guide, and release changelog.
 
-[Unreleased]: https://github.com/balnaimi/Syncra/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/balnaimi/Syncra/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/balnaimi/Syncra/releases/tag/v2.1.0
 [2.0.0]: https://github.com/balnaimi/Syncra/releases/tag/v2.0.0
