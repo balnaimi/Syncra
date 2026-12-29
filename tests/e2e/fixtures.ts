@@ -70,6 +70,12 @@ export function nav(page: Page, name: string) {
   return page.getByRole('navigation').getByRole('button', { name })
 }
 
+export async function switchUiMode(page: Page, mode: 'Simple' | 'Advanced') {
+  const group = page.getByRole('group', { name: 'Interface mode' })
+  await group.getByRole('button', { name: mode, exact: true }).click()
+  await group.locator('button[aria-pressed="true"]', { hasText: mode }).waitFor()
+}
+
 export function sourceInput(page: Page) {
   return page.getByPlaceholder('/home/user/Documents or user@host:/srv/data')
 }

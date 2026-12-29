@@ -5,6 +5,7 @@ import {
   languageSchema,
   settingsPatchSchema,
   themeSchema,
+  uiModeSchema,
 } from '../../shared/schemas'
 import type { AppSettings, PublicSettings } from '../../shared/types'
 import { AppError } from '../errors'
@@ -17,6 +18,7 @@ const storedSettingsSchema = z.object({
   closeBehavior: closeBehaviorSchema.catch(DEFAULT_PUBLIC_SETTINGS.closeBehavior),
   notifications: z.boolean().catch(DEFAULT_PUBLIC_SETTINGS.notifications),
   autoUpdate: z.boolean().catch(DEFAULT_PUBLIC_SETTINGS.autoUpdate),
+  uiMode: uiModeSchema.catch(DEFAULT_PUBLIC_SETTINGS.uiMode),
   backgroundNotified: z.boolean().catch(false),
 })
 
@@ -31,6 +33,7 @@ export function toPublicSettings(settings: AppSettings): PublicSettings {
     closeBehavior: settings.closeBehavior,
     notifications: settings.notifications,
     autoUpdate: settings.autoUpdate,
+    uiMode: settings.uiMode,
   }
 }
 
@@ -70,6 +73,7 @@ export class SettingsService {
     if (parsed.data.closeBehavior !== undefined) next.closeBehavior = parsed.data.closeBehavior
     if (parsed.data.notifications !== undefined) next.notifications = parsed.data.notifications
     if (parsed.data.autoUpdate !== undefined) next.autoUpdate = parsed.data.autoUpdate
+    if (parsed.data.uiMode !== undefined) next.uiMode = parsed.data.uiMode
 
     try {
       this.store.write(next)

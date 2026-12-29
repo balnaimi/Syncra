@@ -7,6 +7,9 @@ export type ThemePreference = (typeof THEMES)[number]
 export const CLOSE_BEHAVIORS = ['background', 'quit', 'ask'] as const
 export type CloseBehavior = (typeof CLOSE_BEHAVIORS)[number]
 
+export const UI_MODES = ['simple', 'advanced'] as const
+export type UiMode = (typeof UI_MODES)[number]
+
 export const TRANSFER_MODES = ['copy', 'mirror', 'move'] as const
 export type TransferMode = (typeof TRANSFER_MODES)[number]
 
@@ -34,6 +37,7 @@ export const APP_VIEWS = [
   'history',
   'schedules',
   'presets',
+  'guide',
   'settings',
 ] as const
 export type AppView = (typeof APP_VIEWS)[number]
@@ -163,6 +167,7 @@ export interface PublicSettings {
   closeBehavior: CloseBehavior
   notifications: boolean
   autoUpdate: boolean
+  uiMode: UiMode
 }
 
 export interface AppSettings extends PublicSettings {

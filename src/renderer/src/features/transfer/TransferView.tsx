@@ -1,11 +1,11 @@
 import { PageHeader } from '@renderer/components/layout/PageHeader'
+import { EngineAlert } from '@renderer/components/transfer/EngineAlert'
 import { SummaryChips } from '@renderer/components/transfer/SummaryChips'
 import { TransferFields } from '@renderer/components/transfer/TransferFields'
 import { Badge, type BadgeTone } from '@renderer/components/ui/Badge'
 import { Button } from '@renderer/components/ui/Button'
 import { ProgressBar } from '@renderer/components/ui/ProgressBar'
 import { ModeIcon, StatusBadge, StatusDot } from '@renderer/components/ui/StatusBadge'
-import { cn } from '@renderer/lib/cn'
 import { basenameForPath, formatBytes, formatRelativeTime, formatSpeed } from '@renderer/lib/format'
 import { getRequestIssue, isRequestComplete } from '@renderer/lib/transfer'
 import { useAppStore } from '@renderer/stores/app'
@@ -26,7 +26,6 @@ import {
   Clock3,
   History,
   Play,
-  RefreshCw,
   RotateCcw,
 } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
@@ -37,7 +36,6 @@ import { ScheduleEditorDialog } from './ScheduleEditorDialog'
 export function TransferView() {
   const { t, i18n } = useTranslation()
   const appInfo = useAppStore((state) => state.appInfo)
-  const refreshEngine = useAppStore((state) => state.refreshEngine)
   const request = useDraftStore((state) => state.request)
   const revision = useDraftStore((state) => state.revision)
   const setRequest = useDraftStore((state) => state.setRequest)
@@ -73,7 +71,6 @@ export function TransferView() {
   if (!appInfo) return null
 
   const engine = appInfo.engine
-  const engineProblem = !engine.available ? 'missing' : !engine.supported ? 'old' : null
   const engineReady = engine.available && engine.supported
   const complete = isRequestComplete(request)
   const issue = complete ? getRequestIssue(request, appInfo) : null
@@ -110,45 +107,7 @@ export function TransferView() {
         subtitle={t('transfer.subtitle')}
       />
 
-      {engineProblem && (
-        <div
-          className={cn(
-            'mb-6 flex flex-col gap-4 rounded-2xl border p-4 sm:flex-row sm:items-center sm:justify-between',
-            engineProblem === 'missing'
-              ? 'border-danger/25 bg-danger/10'
-              : 'border-warning/25 bg-warning/10',
-          )}
-        >
-          <div className="flex items-start gap-3">
-            <AlertTriangle
-              className={cn(
-                'mt-0.5 size-5 shrink-0',
-                engineProblem === 'missing' ? 'text-danger' : 'text-warning',
-              )}
-            />
-            <div>
-              <p className="text-sm font-semibold text-ink">
-                {engineProblem === 'missing'
-                  ? t('transfer.engine.missingTitle')
-                  : t('transfer.engine.oldTitle')}
-              </p>
-              <p className="mt-1 text-xs leading-5 text-ink-2">
-                {engineProblem === 'missing'
-                  ? t('transfer.engine.missingBody')
-                  : t('transfer.engine.oldBody', { version: engine.version ?? '—' })}
-              </p>
-            </div>
-          </div>
-          <Button
-            variant="secondary"
-            size="sm"
-            icon={<RefreshCw className="size-3.5" />}
-            onClick={() => void refreshEngine()}
-          >
-            {t('transfer.engine.refresh')}
-          </Button>
-        </div>
-      )}
+      <EngineAlert engine={engine} />
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0 space-y-4">

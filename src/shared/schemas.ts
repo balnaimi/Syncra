@@ -8,11 +8,19 @@ import {
   MAX_TRANSFER_EXCLUDES,
   MAX_TRANSFER_PATH_LENGTH,
 } from './constants'
-import { CLOSE_BEHAVIORS, CONFLICT_POLICIES, LANGUAGES, THEMES, TRANSFER_MODES } from './types'
+import {
+  CLOSE_BEHAVIORS,
+  CONFLICT_POLICIES,
+  LANGUAGES,
+  THEMES,
+  TRANSFER_MODES,
+  UI_MODES,
+} from './types'
 
 export const languageSchema = z.enum(LANGUAGES)
 export const themeSchema = z.enum(THEMES)
 export const closeBehaviorSchema = z.enum(CLOSE_BEHAVIORS)
+export const uiModeSchema = z.enum(UI_MODES)
 export const transferModeSchema = z.enum(TRANSFER_MODES)
 export const conflictPolicySchema = z.enum(CONFLICT_POLICIES)
 
@@ -48,6 +56,7 @@ export const settingsPatchSchema = z.strictObject({
   closeBehavior: closeBehaviorSchema.optional(),
   notifications: z.boolean().optional(),
   autoUpdate: z.boolean().optional(),
+  uiMode: uiModeSchema.optional(),
 })
 
 export const selectPathKindSchema = z.enum(['file', 'directory'])

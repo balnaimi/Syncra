@@ -8,6 +8,7 @@ import {
   LANGUAGES,
   THEMES,
   TRANSFER_MODES,
+  UI_MODES,
 } from '../../src/shared/types'
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
@@ -140,6 +141,7 @@ describe('translation catalog', () => {
       dynamicKeys.push(`transfer.optionHints.${option}`)
     }
     for (const theme of THEMES) dynamicKeys.push(`theme.${theme}`)
+    for (const uiMode of UI_MODES) dynamicKeys.push(`uiMode.${uiMode}`)
     for (const language of LANGUAGES) {
       dynamicKeys.push(`languages.${language === 'ar' ? 'arabic' : 'english'}`)
     }
@@ -149,10 +151,18 @@ describe('translation catalog', () => {
     for (const source of ['env', 'bundled', 'system']) {
       dynamicKeys.push(`settings.engineSources.${source}`)
     }
-    for (const view of ['transfer', 'activity', 'history', 'schedules', 'presets', 'settings']) {
+    for (const view of [
+      'transfer',
+      'activity',
+      'history',
+      'schedules',
+      'presets',
+      'guide',
+      'settings',
+    ]) {
       dynamicKeys.push(`navigation.${view}`)
     }
-    for (const group of ['workspace', 'automation', 'system']) {
+    for (const group of ['workspace', 'automation', 'help', 'system']) {
       dynamicKeys.push(`navigation.${group}`)
     }
     for (const group of ['navigation', 'actions']) {

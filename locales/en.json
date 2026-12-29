@@ -27,7 +27,9 @@
     "history": "History",
     "schedules": "Schedules",
     "presets": "Presets",
-    "settings": "Settings"
+    "settings": "Settings",
+    "help": "Help",
+    "guide": "User guide"
   },
   "topbar": {
     "quickActions": "Quick actions",
@@ -48,6 +50,11 @@
     "system": "System",
     "light": "Light",
     "dark": "Dark"
+  },
+  "uiMode": {
+    "label": "Interface mode",
+    "simple": "Simple",
+    "advanced": "Advanced"
   },
   "sidebar": {
     "version": "Version {{version}}",
@@ -144,7 +151,7 @@
       "compress": "Reduce network usage for remote transfers."
     },
     "verifyUnavailable": "Verification works with Copy or Mirror, the Overwrite policy, and Preview turned off.",
-    "advanced": "Advanced options",
+    "advanced": "More options",
     "exclude": "Exclude patterns",
     "excludeHint": "One pattern per line, for example .cache or *.tmp.",
     "excludePlaceholder": ".cache\n*.tmp\nnode_modules",
@@ -187,7 +194,152 @@
       "oldBody": "Syncra needs rsync 3.1 or newer. Detected: {{version}}.",
       "refresh": "Check again"
     },
-    "swapShort": "Swap"
+    "swapShort": "Swap",
+    "simple": {
+      "pathsHint": "Choose a folder or type a path. Remote paths use user@host:/path.",
+      "actionTitle": "What should Syncra do?",
+      "actionHint": "Copy keeps extra files at the destination. Sync makes it match the source.",
+      "actions": {
+        "copy": {
+          "title": "Copy",
+          "body": "Copy files to the destination. Files with the same name are replaced; extra files are kept."
+        },
+        "sync": {
+          "title": "Sync",
+          "body": "Make the destination match the source, removing files that exist only at the destination."
+        }
+      },
+      "syncWarning": "Sync can delete files that exist only at the destination.",
+      "advancedHint": "Need more control? Switch to Advanced for Move, verification, schedules, history, and more.",
+      "switchAdvanced": "Switch to Advanced"
+    }
+  },
+  "guide": {
+    "eyebrow": "Help",
+    "title": "User guide",
+    "subtitle": "Learn how to copy, sync, and automate your files with Syncra.",
+    "shortcuts": "Tip: Ctrl+K opens quick actions, and Ctrl+Enter starts a transfer from the transfer screen.",
+    "quickStart": {
+      "title": "Quick start",
+      "intro": "Three steps are enough for most transfers.",
+      "steps": {
+        "one": {
+          "title": "Choose your files",
+          "body": "Use From for the folder or file you want to copy, and To for where it should go. Type a path, browse, or drop a folder onto the field."
+        },
+        "two": {
+          "title": "Pick Copy or Sync",
+          "body": "Copy adds files to the destination and keeps anything extra. Sync makes the destination match the source and removes files that exist only there."
+        },
+        "three": {
+          "title": "Start and watch",
+          "body": "Select Start transfer. Progress and completed transfers appear under Transfers, where you can pause, resume, retry, or cancel."
+        }
+      }
+    },
+    "mode": {
+      "title": "Simple and Advanced modes",
+      "body": "Simple mode is the default and keeps the transfer screen focused on Copy and Sync. Advanced mode adds Move, conflict rules, verification, exclusions, bandwidth limits, custom SSH commands, schedules, presets, and history. Switch modes from the top of the sidebar at any time; Syncra remembers your choice."
+    },
+    "switchMode": "Switch to {{mode}}",
+    "sections": {
+      "modes": {
+        "title": "Copy, Sync, or Move",
+        "intro": "Simple mode offers Copy and Sync; Sync is called Mirror in Advanced mode. Advanced mode also exposes Move."
+      },
+      "conflicts": {
+        "title": "When files already exist",
+        "intro": "By default, Syncra replaces a file with the same name. In Advanced mode you can keep the existing file, back up the old one, or keep whichever is newer."
+      },
+      "verify": {
+        "title": "Check and preview",
+        "intro": "These Advanced mode options help you confirm that a transfer does exactly what you expect."
+      },
+      "remote": {
+        "title": "Remote folders and extra options",
+        "intro": "Syncra uses rsync for local folders and for SSH and rsync:// destinations.",
+        "items": {
+          "address": {
+            "title": "Address format",
+            "body": "Use user@host:/path for an SSH host, or rsync://host/module for an rsync daemon. Remote paths need working SSH access and keys."
+          },
+          "ssh": {
+            "title": "Custom SSH command",
+            "body": "In Advanced mode, set a command such as ssh -p 2222 when your host needs a different port or additional options."
+          },
+          "limits": {
+            "title": "Slow or metered connections",
+            "body": "Turn on Compress in transit for remote transfers, or set a bandwidth limit in KB/s under More options."
+          },
+          "excludes": {
+            "title": "Leave files out",
+            "body": "Use Exclude patterns under More options to skip folders or names such as .cache, node_modules, or *.tmp."
+          }
+        }
+      },
+      "automate": {
+        "title": "Schedules, presets, and history",
+        "intro": "Advanced mode can remember transfers and run them for you.",
+        "items": {
+          "presets": {
+            "title": "Save a preset",
+            "body": "Choose source, destination, and options, then select Save preset. Load it later or run it with Run now."
+          },
+          "schedules": {
+            "title": "Schedule a transfer",
+            "body": "Select Schedule and enter a cron expression. You can enable or pause a schedule and start one immediately with Run now."
+          },
+          "history": {
+            "title": "Find past transfers",
+            "body": "Open History in Advanced mode to search by label, source, or destination and filter by status."
+          },
+          "export": {
+            "title": "Export or clear history",
+            "body": "Export CSV saves the complete local history. Clear history removes all recorded transfers after confirmation."
+          }
+        }
+      },
+      "troubleshoot": {
+        "title": "When something goes wrong",
+        "intro": "Most problems involve the transfer engine, permissions, or the chosen paths.",
+        "items": {
+          "engine": {
+            "title": "rsync is missing or too old",
+            "body": "Syncra needs rsync 3.1 or newer. Install rsync with your package manager, then select Check again in Settings → Transfer engine."
+          },
+          "permissions": {
+            "title": "A transfer stops with a permission error",
+            "body": "Make sure you can read the source and write to the destination. For remote paths, confirm that SSH keys work without asking for a password."
+          },
+          "sync": {
+            "title": "Sync deleted files I still need",
+            "body": "Sync removes destination files that are not in the source. Check both paths before confirming, and turn on Preview only in Advanced mode to see the plan first."
+          },
+          "logs": {
+            "title": "Find the error details",
+            "body": "Settings → About can open the data folder, where syncra.log records warnings and errors."
+          }
+        }
+      },
+      "updates": {
+        "title": "Updates and privacy",
+        "intro": "Syncra runs locally. Its only automatic network activity is checking for updates and, when enabled, installing them.",
+        "items": {
+          "auto": {
+            "title": "Automatic updates",
+            "body": "Packaged Linux AppImages can install new versions for you. Syncra verifies the update before replacing the AppImage and asks you to restart. Automatic installation is on by default; turn it off in Settings → Updates."
+          },
+          "signatures": {
+            "title": "Signed releases",
+            "body": "Release checksums are signed with Sigstore. The updater checks that the signature came from the Syncra release workflow before installing anything."
+          },
+          "privacy": {
+            "title": "Your files stay local",
+            "body": "Syncra has no accounts, telemetry, or analytics. Files go only to the destinations you choose. Update checks contact GitHub, and signature verification uses Sigstore’s public trust service."
+          }
+        }
+      }
+    }
   },
   "activity": {
     "title": "Transfers",
@@ -422,7 +574,9 @@
     "openGitHub": "Open GitHub repository",
     "navigateHint": "navigate",
     "openHint": "open",
-    "closeHint": "close"
+    "closeHint": "close",
+    "switchToSimple": "Switch to Simple mode",
+    "switchToAdvanced": "Switch to Advanced mode"
   },
   "dialog": {
     "close": {
@@ -486,7 +640,8 @@
     "close": "Close",
     "help": "Help",
     "github": "GitHub repository",
-    "reportIssue": "Report an issue"
+    "reportIssue": "Report an issue",
+    "guide": "User guide"
   },
   "errors": {
     "invalid_request": "The request was not accepted.",
@@ -558,7 +713,7 @@
   },
   "confirm": {
     "mirror": {
-      "title": "Mirror mode can delete files",
+      "title": "This transfer can delete files",
       "body": "Syncra will make {{destination}} match {{source}} exactly. Files that exist only in the destination will be removed from the destination."
     },
     "move": {

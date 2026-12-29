@@ -40,4 +40,5 @@ export const DEFAULT_PUBLIC_SETTINGS: PublicSettings = {
   closeBehavior: 'background',
   notifications: true,
   autoUpdate: true,
+  uiMode: 'simple',
 }

@@ -9,6 +9,7 @@ import {
   makePaths,
   nav,
   sourceInput,
+  switchUiMode,
   test,
 } from './fixtures'
 
@@ -42,6 +43,7 @@ test('copies files with verification and records the result in history', async (
   page,
   workDir,
 }) => {
+  await switchUiMode(page, 'Advanced')
   const { source, destination } = makePaths(workDir)
   writeFileSync(join(source, 'hello.txt'), 'hello from syncra\n')
   writeFileSync(join(source, 'data.bin'), Buffer.alloc(256 * 1024, 4))
@@ -65,6 +67,7 @@ test('asks before a mirror transfer and removes extra destination files', async 
   page,
   workDir,
 }) => {
+  await switchUiMode(page, 'Advanced')
   const { source, destination } = makePaths(workDir)
   writeFileSync(join(source, 'keep.txt'), 'keep\n')
   writeFileSync(join(destination, 'extra.txt'), 'remove\n')
@@ -75,7 +78,7 @@ test('asks before a mirror transfer and removes extra destination files', async 
 
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
-  await expect(dialog).toContainText('Mirror mode can delete files')
+  await expect(dialog).toContainText('This transfer can delete files')
   await dialog.getByRole('button', { name: 'Start transfer' }).click()
   await page.waitForSelector('text=Finished this session', { timeout: 30_000 })
 
@@ -84,6 +87,7 @@ test('asks before a mirror transfer and removes extra destination files', async 
 })
 
 test('saves, loads, and runs a preset', async ({ page, workDir }) => {
+  await switchUiMode(page, 'Advanced')
   const { source, destination } = makePaths(workDir)
   writeFileSync(join(source, 'preset.txt'), 'preset\n')
 
@@ -107,6 +111,7 @@ test('saves, loads, and runs a preset', async ({ page, workDir }) => {
 })
 
 test('creates, runs, edits, and deletes a schedule', async ({ page, workDir }) => {
+  await switchUiMode(page, 'Advanced')
   const { source, destination } = makePaths(workDir)
   writeFileSync(join(source, 'schedule.txt'), 'schedule\n')
   await fillTransfer(page, source, destination)
@@ -152,7 +157,73 @@ test('navigates with the command palette and changes theme', async ({ page }) =>
   await page.waitForFunction(() => !document.documentElement.classList.contains('dark'))
 })
 
+test('starts in simple mode, runs a copy, and opens the user guide', async ({ page, workDir }) => {
+  const { source, destination } = makePaths(workDir)
+  writeFileSync(join(source, 'simple.txt'), 'simple mode\n')
+
+  const interfaceMode = page.getByRole('group', { name: 'Interface mode' })
+  await expect(interfaceMode.getByRole('button', { name: 'Simple', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(nav(page, 'Schedules')).toHaveCount(0)
+  await expect(page.getByText('If a file already exists')).toHaveCount(0)
+  await expect(page.getByText('Sync', { exact: true })).toBeVisible()
+
+  await fillTransfer(page, source, destination)
+  await page.getByRole('button', { name: 'Start transfer' }).click()
+  await page.waitForSelector('text=Finished this session', { timeout: 30_000 })
+  expect(existsSync(join(destination, 'simple.txt'))).toBe(true)
+
+  await switchUiMode(page, 'Advanced')
+  await expect(nav(page, 'Schedules')).toBeVisible()
+  await expect(nav(page, 'History')).toBeVisible()
+
+  await nav(page, 'History').click()
+  await expect(page.locator('h1')).toHaveText('History')
+  await switchUiMode(page, 'Simple')
+  await expect(page.locator('h1')).toHaveText(en.transfer.title)
+  await expect(nav(page, 'History')).toHaveCount(0)
+
+  await switchUiMode(page, 'Advanced')
+  await nav(page, 'User guide').click()
+  await expect(page.locator('h1')).toHaveText('User guide')
+  await expect(page.getByText('Quick start')).toBeVisible()
+  await expect(page.getByText('When files already exist')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Switch to Simple', exact: true }).click()
+  await expect(interfaceMode.getByRole('button', { name: 'Simple', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(nav(page, 'Schedules')).toHaveCount(0)
+})
+
+test('simple sync asks before removing extra destination files', async ({ page, workDir }) => {
+  const { source, destination } = makePaths(workDir)
+  writeFileSync(join(source, 'keep.txt'), 'keep\n')
+  writeFileSync(join(destination, 'extra.txt'), 'remove\n')
+
+  await fillTransfer(page, source, destination)
+  await page.getByRole('button', { name: /^Sync/ }).click()
+  await expect(
+    page.getByText('Sync can delete files that exist only at the destination.'),
+  ).toBeVisible()
+  await page.getByRole('button', { name: 'Start transfer' }).click()
+
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toBeVisible()
+  await expect(dialog).toContainText('This transfer can delete files')
+  await dialog.getByRole('button', { name: 'Start transfer' }).click()
+  await page.waitForSelector('text=Finished this session', { timeout: 30_000 })
+
+  expect(existsSync(join(destination, 'keep.txt'))).toBe(true)
+  expect(existsSync(join(destination, 'extra.txt'))).toBe(false)
+  expect(existsSync(join(source, 'keep.txt'))).toBe(true)
+})
+
 test('exports history as CSV', async ({ app, page, workDir }) => {
+  await switchUiMode(page, 'Advanced')
   const { source, destination } = makePaths(workDir)
   writeFileSync(join(source, 'export.txt'), 'export\n')
   await fillTransfer(page, source, destination)
@@ -176,10 +247,11 @@ test('exports history as CSV', async ({ app, page, workDir }) => {
 })
 
 test('pauses, resumes, and cancels a running transfer', async ({ page, workDir }) => {
+  await switchUiMode(page, 'Advanced')
   const { source, destination } = makePaths(workDir)
   writeFileSync(join(source, 'large.bin'), Buffer.alloc(20 * 1024 * 1024, 8))
   await fillTransfer(page, source, destination)
-  await page.getByRole('button', { name: 'Advanced options' }).click()
+  await page.getByRole('button', { name: 'More options' }).click()
   await page.getByLabel('Bandwidth limit').fill('512')
   await page.getByRole('button', { name: 'Start transfer' }).click()
 
@@ -194,6 +266,33 @@ test('pauses, resumes, and cancels a running transfer', async ({ page, workDir }
   await expect(dialog).toBeVisible()
   await dialog.getByRole('button', { name: 'Cancel transfer' }).click()
   await expect(page.getByText('Canceled', { exact: true })).toBeVisible({ timeout: 15_000 })
+})
+
+test('remembers the chosen interface mode across launches', async ({
+  app,
+  page,
+  profileDir,
+  cacheDir,
+}) => {
+  await switchUiMode(page, 'Advanced')
+  await app.close()
+
+  const second = await electron.launch({
+    args: ['.', '--no-sandbox'],
+    env: appEnv(profileDir, cacheDir),
+  })
+  try {
+    const secondPage = await second.firstWindow()
+    await secondPage.waitForSelector('h1')
+    const modeGroup = secondPage.getByRole('group', { name: 'Interface mode' })
+    await expect(modeGroup.getByRole('button', { name: 'Advanced', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    await expect(nav(secondPage, 'Schedules')).toBeVisible()
+  } finally {
+    await second.close()
+  }
 })
 
 test('remembers the chosen language across launches', async ({

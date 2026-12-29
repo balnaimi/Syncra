@@ -27,6 +27,7 @@ describe('SettingsService', () => {
       closeBehavior: 'background',
       notifications: true,
       autoUpdate: true,
+      uiMode: 'simple',
     })
     expect(service.wasBackgroundNotified()).toBe(false)
   })
@@ -39,6 +40,7 @@ describe('SettingsService', () => {
       closeBehavior: 'ask',
       notifications: false,
       autoUpdate: false,
+      uiMode: 'advanced',
     })
     expect(next).toMatchObject({
       language: 'ar',
@@ -46,12 +48,31 @@ describe('SettingsService', () => {
       closeBehavior: 'ask',
       notifications: false,
       autoUpdate: false,
+      uiMode: 'advanced',
     })
 
     const reloaded = new SettingsService(filePath, nullLogger)
     expect(reloaded.getPublic().language).toBe('ar')
     expect(reloaded.getPublic().theme).toBe('dark')
     expect(reloaded.getPublic().autoUpdate).toBe(false)
+    expect(reloaded.getPublic().uiMode).toBe('advanced')
+  })
+
+  it('defaults older settings files to the simple interface', () => {
+    writeFileSync(
+      filePath,
+      JSON.stringify({
+        language: 'en',
+        theme: 'light',
+        closeBehavior: 'background',
+        notifications: true,
+        autoUpdate: true,
+      }),
+      'utf8',
+    )
+    const service = new SettingsService(filePath, nullLogger)
+    expect(service.getPublic().theme).toBe('light')
+    expect(service.getPublic().uiMode).toBe('simple')
   })
 
   it('rejects invalid settings patches', () => {

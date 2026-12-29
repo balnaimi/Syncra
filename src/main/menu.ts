@@ -71,6 +71,11 @@ export function buildApplicationMenu(options: ApplicationMenuOptions): void {
     label: i18n.t('menu.help'),
     submenu: [
       {
+        label: i18n.t('menu.guide'),
+        click: () => onNavigate('guide'),
+      },
+      { type: 'separator' },
+      {
         label: i18n.t('menu.github'),
         click: () => void shell.openExternal(REPOSITORY_URL),
       },

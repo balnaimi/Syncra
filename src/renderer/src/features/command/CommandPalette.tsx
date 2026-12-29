@@ -7,10 +7,12 @@ import { useToastStore } from '@renderer/stores/toast'
 import { useUiStore } from '@renderer/stores/ui'
 import { APP_NAME } from '@shared/constants'
 import type { AppView } from '@shared/types'
+import { isViewAvailable } from '@shared/views'
 import {
   Activity,
   ArrowLeftRight,
   Bookmark,
+  BookOpen,
   CalendarClock,
   CornerDownLeft,
   ExternalLink,
@@ -20,6 +22,7 @@ import {
   RefreshCw,
   Search,
   Settings,
+  SlidersHorizontal,
 } from 'lucide-react'
 import {
   type KeyboardEvent as ReactKeyboardEvent,
@@ -47,10 +50,19 @@ const VIEW_ICONS: Record<AppView, ReactNode> = {
   history: <History className="size-4" />,
   schedules: <CalendarClock className="size-4" />,
   presets: <Bookmark className="size-4" />,
+  guide: <BookOpen className="size-4" />,
   settings: <Settings className="size-4" />,
 }
 
-const VIEWS: AppView[] = ['transfer', 'activity', 'history', 'schedules', 'presets', 'settings']
+const VIEWS: AppView[] = [
+  'transfer',
+  'activity',
+  'history',
+  'schedules',
+  'presets',
+  'guide',
+  'settings',
+]
 
 export function CommandPalette() {
   const { t } = useTranslation()
@@ -58,23 +70,37 @@ export function CommandPalette() {
   const setOpen = useUiStore((state) => state.setCommandPaletteOpen)
   const settings = useAppStore((state) => state.settings)
   const appInfo = useAppStore((state) => state.appInfo)
+  const uiMode = settings?.uiMode ?? 'simple'
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState(0)
 
   const commands = useMemo<Command[]>(() => {
-    const navigationCommands: Command[] = VIEWS.map((view) => ({
-      id: `view:${view}`,
-      group: 'navigation',
-      label: t(`navigation.${view}`),
-      icon: VIEW_ICONS[view],
-      run: () => useUiStore.getState().setView(view),
-    }))
+    const navigationCommands: Command[] = VIEWS.filter((view) => isViewAvailable(view, uiMode)).map(
+      (view) => ({
+        id: `view:${view}`,
+        group: 'navigation',
+        label: t(`navigation.${view}`),
+        icon: VIEW_ICONS[view],
+        run: () => useUiStore.getState().setView(view),
+      }),
+    )
 
     const currentTheme = settings?.theme ?? 'system'
     const targetLanguage = settings?.language === 'ar' ? 'en' : 'ar'
     const targetLanguageLabel = t(`languages.${targetLanguage === 'ar' ? 'arabic' : 'english'}`)
+    const targetMode = uiMode === 'simple' ? 'advanced' : 'simple'
 
     const actionCommands: Command[] = [
+      {
+        id: 'action:mode',
+        group: 'actions',
+        label:
+          targetMode === 'simple'
+            ? t('commandPalette.switchToSimple')
+            : t('commandPalette.switchToAdvanced'),
+        icon: <SlidersHorizontal className="size-4" />,
+        run: () => void useAppStore.getState().setUiMode(targetMode),
+      },
       {
         id: 'action:theme',
         group: 'actions',
@@ -117,7 +143,7 @@ export function CommandPalette() {
     ]
 
     return [...navigationCommands, ...actionCommands]
-  }, [appInfo?.repositoryUrl, settings?.language, settings?.theme, t])
+  }, [appInfo?.repositoryUrl, settings?.language, settings?.theme, t, uiMode])
 
   const filtered = useMemo(() => {
     const value = query.trim().toLowerCase()

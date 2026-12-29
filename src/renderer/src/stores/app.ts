@@ -8,6 +8,7 @@ import type {
   Language,
   PublicSettings,
   ThemePreference,
+  UiMode,
   UpdateCheck,
 } from '@shared/types'
 import { create } from 'zustand'
@@ -33,6 +34,7 @@ interface AppState {
   checkUpdates: (silent?: boolean) => Promise<void>
   installUpdate: () => Promise<void>
   setAutoUpdate: (enabled: boolean) => Promise<void>
+  setUiMode: (uiMode: UiMode) => Promise<void>
   setLanguage: (language: Language) => Promise<void>
   setTheme: (theme: ThemePreference) => Promise<void>
   cycleTheme: () => Promise<void>
@@ -184,6 +186,17 @@ export const useAppStore = create<AppState>((set, get) => ({
           void state.checkUpdates(true)
         }
       }
+    } catch (error) {
+      showError(i18n.t('toast.settingsFailed'), error)
+    }
+  },
+
+  setUiMode: async (uiMode) => {
+    const current = get().settings
+    if (!current || current.uiMode === uiMode) return
+    try {
+      const next = await api.settings.update({ uiMode })
+      set({ settings: next })
     } catch (error) {
       showError(i18n.t('toast.settingsFailed'), error)
     }
